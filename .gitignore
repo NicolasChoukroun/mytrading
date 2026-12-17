@@ -1,0 +1,22 @@
+node_modules/
+dist-desktop/
+Binaries/
+.DS_Store
+*.log
+
+# Private deploy settings and upload state
+ftp-config.ps1
+ftp-config.example.ps1
+buildweb.ps1
+scripts/
+.ftp-state.json
+build/web/
+
+# Local scratch and Python bytecode
+.dbg-scratch
+__pycache__/
+*.pyc
+
+# Private: indicator sources and developer notes - never uploaded
+Pin-scripts/
+docs/

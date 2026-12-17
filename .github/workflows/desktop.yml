@@ -1,0 +1,57 @@
+name: Desktop builds
+
+# One runner per platform: electron-builder wraps the current OS's binary, so a
+# macOS .dmg cannot be produced on Linux. Dispatch it by hand, or push a v* tag
+# to get all three sets of installers as artefacts.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+          - os: macos-latest
+            target: mac
+          - os: ubuntu-latest
+            target: linux
+    env:
+      # Unsigned builds: skip the "no identity found" hunt for a certificate.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Unit, i18n and single-file checks
+        # The live-data checks stay local: they talk to the exchanges and a
+        # venue hiccup should not block a release build.
+        run: npm run test && npm run test:boot && npm run test:single
+
+      - name: Build installers
+        run: npm run dist:${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mytrading-${{ matrix.target }}
+          if-no-files-found: error
+          path: |
+            dist-desktop/*.exe
+            dist-desktop/*.dmg
+            dist-desktop/*.zip
+            dist-desktop/*.AppImage
+            dist-desktop/*.deb
+            dist-desktop/*.blockmap
+            dist-desktop/*.yml

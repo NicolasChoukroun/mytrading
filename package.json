@@ -1,0 +1,140 @@
+{
+  "name": "mytrading",
+  "productName": "MyTrading",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trading terminal: price action, MTF MACD + RSI, Regime radar (ADX/DMI, Choppiness, TTM Squeeze), RSI divergence, editable watchlist.",
+  "author": {
+    "name": "Nikkoid",
+    "email": "hello@nikkoid.com",
+    "url": "https://mytrading.nikkoid.com"
+  },
+  "homepage": "https://mytrading.nikkoid.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NicolasChoukroun/mytrading.git"
+  },
+  "license": "MIT",
+  "main": "desktop/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build": "node build/bundle.mjs",
+    "serve": "python3 -m http.server 8080",
+    "test": "node tests/indicators.test.mjs && node tests/supertrend.test.mjs && node tests/vwap.test.mjs && node tests/layout.test.mjs && node tests/drawings.test.mjs && node tests/settings.test.mjs && node tests/store.test.mjs && node tests/skins.test.mjs && node tests/i18n.test.mjs",
+    "test:supertrend": "node tests/supertrend.test.mjs",
+    "test:live": "node tests/live-check.mjs",
+    "test:boot": "node tests/dom-smoke.mjs",
+    "test:perf": "node tests/perf.test.mjs",
+    "test:profiles": "node tests/profile-isolation.test.mjs",
+    "test:live-path": "node tests/live-path.test.mjs",
+    "test:latency": "node tests/latency-check.mjs 30",
+    "test:settings-migration": "node tests/settings-migration.test.mjs",
+    "test:build-watch": "node tests/build-watch.test.mjs",
+    "test:single": "node build/bundle.mjs && node tests/verify-single-file.mjs",
+    "check": "npm run test && npm run test:live && npm run test:boot && npm run test:perf && npm run test:profiles && npm run test:settings-migration && npm run test:build-watch && npm run test:live-path && npm run test:single",
+    "test:td": "node tests/td-check.mjs",
+    "test:vwap": "node tests/vwap.test.mjs",
+    "test:i18n": "node tests/i18n.test.mjs",
+    "icons": "python3 desktop/resources/make-icons.py",
+    "app": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:linux": "npm run build && electron-builder --linux --publish never",
+    "widget": "npm run build && electron . --widget"
+  },
+  "build": {
+    "appId": "com.nikkoid.mytrading",
+    "productName": "MyTrading",
+    "copyright": "Copyright © 2026 Nikkoid",
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "desktop/resources"
+    },
+    "files": [
+      "desktop/**/*",
+      "!desktop/resources/make-icons.py",
+      "MyTrading.html"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/resources/icon.ico",
+      "artifactName": "${productName}-${version}-win-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "MyTrading",
+      "artifactName": "${productName}-${version}-win-${arch}-setup.${ext}",
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-win-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.finance",
+      "icon": "desktop/resources/icon.icns",
+      "identity": null,
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Finance",
+      "icon": "desktop/resources/icon.png",
+      "synopsis": "Self-hosted trading terminal",
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}

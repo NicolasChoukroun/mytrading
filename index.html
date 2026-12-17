@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#04091C" />
+<!-- The identity of this build. build/bundle.mjs replaces "dev" with a hash of
+     the page's own source; a deploy may write the same value into a
+     version.json beside the page. An open tab polls that file: when the two
+     differ, a new build has been published and the tab says so, then reloads. -->
+<meta name="build" content="dev" />
+<title>MyTrading — a self-hosted trading terminal</title>
+<meta name="description" content="A self-hosted trading terminal: price action with SuperTrend, VWAP and a volume profile, multi-timeframe MACD, a regime radar (ADX/DMI, Choppiness, TTM Squeeze) and RSI divergence." />
+<meta name="keywords" content="trading terminal, crypto charts, crypto trading, technical analysis, supertrend, mtf macd, rsi divergence, adx, dmi, choppiness index, ttm squeeze, regime radar, vwap, volume profile, watchlist, self-hosted, nikkoid" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mytrading.nikkoid.com/" />
+
+<!-- Link previews. Open Graph is what Facebook, Telegram, LinkedIn, Slack and
+     Discord read; twitter:* is what X reads. Both need an absolute URL for the
+     image, and a real file on the server: a crawler will not follow a data: URL,
+     which is why the card cannot be inlined like the guide figures. It is
+     rendered by build/social-card.py at 1200x630 (1.91:1), which is what all
+     three of them want. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MyTrading" />
+<meta property="og:url" content="https://mytrading.nikkoid.com/" />
+<meta property="og:title" content="MyTrading — a self-hosted trading terminal" />
+<meta property="og:description" content="A self-hosted trading terminal: price action with SuperTrend, VWAP and a volume profile, multi-timeframe MACD, a regime radar (ADX/DMI, Choppiness, TTM Squeeze) and RSI divergence." />
+<meta property="og:image" content="https://mytrading.nikkoid.com/assets/img/og-card.jpg?v=mytrading-1" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The MyTrading terminal: candles with SuperTrend, a VWAP and a volume profile, three indicator panels and a watchlist." />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MyTrading — a self-hosted trading terminal" />
+<meta name="twitter:description" content="A self-hosted trading terminal: price action with SuperTrend, VWAP and a volume profile, multi-timeframe MACD, a regime radar (ADX/DMI, Choppiness, TTM Squeeze) and RSI divergence." />
+<meta name="twitter:image" content="https://mytrading.nikkoid.com/assets/img/og-card.jpg?v=mytrading-1" />
+<meta name="twitter:image:alt" content="The MyTrading terminal: candles with SuperTrend, a VWAP and a volume profile, three indicator panels and a watchlist." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MyTrading",
+  "url": "https://mytrading.nikkoid.com/",
+  "description": "A self-hosted trading terminal: price action with SuperTrend, VWAP and a volume profile, multi-timeframe MACD, a regime radar (ADX/DMI, Choppiness, TTM Squeeze) and RSI divergence.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any modern web browser; Windows, macOS and Linux desktop builds",
+  "browserRequirements": "Requires JavaScript",
+  "keywords": "trading terminal, crypto charts, technical analysis, supertrend, mtf macd, rsi divergence, adx, dmi, choppiness index, ttm squeeze, regime radar, vwap, volume profile, watchlist, self-hosted",
+  "image": "https://mytrading.nikkoid.com/assets/img/og-card.jpg?v=mytrading-1",
+  "publisher": { "@type": "Organization", "name": "Nikkoid", "url": "https://nikkoid.com" }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308142F'/%3E%3Crect x='6' y='19' width='5' height='7' rx='1.2' fill='%231E9BFF'/%3E%3Crect x='13.5' y='15' width='5' height='11' rx='1.2' fill='%231E9BFF'/%3E%3Crect x='21' y='10' width='5' height='16' rx='1.2' fill='%235FC4FF'/%3E%3Cpath d='M6 13.5L13.5 9.5L18 11L26 4.5' stroke='%23EAF4FF' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/skins.css" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ─── Top bar ─────────────────────────────────────────────── -->
+  <header class="topbar">
+    <span class="brand" aria-label="MyTrading">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#08142F"/><rect x="6" y="19" width="5" height="7" rx="1.2" fill="#1E9BFF"/><rect x="13.5" y="15" width="5" height="11" rx="1.2" fill="#1E9BFF"/><rect x="21" y="10" width="5" height="16" rx="1.2" fill="#5FC4FF"/><path d="M6 13.5L13.5 9.5L18 11L26 4.5" stroke="#EAF4FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">My<em>Trading</em></span>
+    </span>
+
+    <div class="symbol-wrap">
+      <button class="symbol-btn" id="symbol-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="symbol-dialog">
+        <span class="sym-dot" id="sym-dot" aria-hidden="true"></span>
+        <span class="sym-name" id="sym-name">BTC/USDT</span>
+        <span class="sym-venue" id="sym-venue">OKX</span>
+        <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+
+    <nav class="tfbar" id="tfbar" aria-label="Timeframe" data-i18n-aria="tf.aria">
+      <button data-tf="1m">1m</button>
+      <button data-tf="5m">5m</button>
+      <button data-tf="15m">15m</button>
+      <button data-tf="1h">1h</button>
+      <button data-tf="4h" class="is-active">4h</button>
+      <button data-tf="1d">1d</button>
+      <button data-tf="1w">1w</button>
+    </nav>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="quote-line" id="quote-line" aria-live="off">
+      <span class="ql-price" id="ql-price">—</span>
+      <span class="ql-change" id="ql-change">—</span>
+    </div>
+
+    <div class="topbar-tools">
+      <div class="zoom-ctl" role="group" aria-label="Interface size">
+        <button class="zoom-btn" id="ui-minus" title="Smaller text (Ctrl -)" aria-label="Smaller text" data-i18n-title="ui.smaller" data-i18n-aria="ui.smaller">−</button>
+        <button class="zoom-value" id="ui-value" title="Reset interface size to 100%" aria-label="Reset interface size" data-i18n-title="ui.reset">100%</button>
+        <button class="zoom-btn" id="ui-plus" title="Larger text (Ctrl +)" aria-label="Larger text" data-i18n-title="ui.larger" data-i18n-aria="ui.larger">+</button>
+      </div>
+
+      <div class="skin-picker">
+        <button class="menu-btn skin-btn" id="skin-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="skin-menu">
+          <span class="skin-dot" id="skin-dot"></span>
+          <span id="skin-name">Nikkoid Blue</span>
+          <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="menu skin-menu" id="skin-menu" role="menu" aria-label="Skin" data-i18n-aria="skin.aria" hidden></div>
+      </div>
+
+      <!-- The app list lives in one file, nikkoid.com/apps.js, shared by every
+           Nikkoid site. The element draws its own button and menu in a shadow
+           root; the fallback link inside is what a reader sees if that request
+           fails. -->
+      <nikkoid-apps current="MyTrading"></nikkoid-apps>
+      <script src="https://nikkoid.com/apps.js" defer></script>
+
+      <div class="select-wrap">
+        <label class="sr-only" for="venue-select" data-i18n="venue.aria">Venue</label>
+        <select id="venue-select" class="venue-select">
+          <option value="binance">Binance</option>
+          <option value="okx">OKX</option>
+          <option value="bybit">Bybit</option>
+        </select>
+      </div>
+      <button class="icon-btn" id="daynight-btn" title="Nikkoid Blue / Bright" aria-label="Switch between the dark and bright skin" data-i18n-title="daynight.title" data-i18n-aria="daynight.aria">
+        <svg id="dn-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        <svg id="dn-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-btn" title="Toggle candle / line style" aria-label="Toggle candle or line chart" data-i18n-title="style.title" data-i18n-aria="style.aria">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v3M5 11v3M5 5h0m0 6h0M3 5h4v6H3zM11 1v3M11 10v4M9 4h4v6H9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <button class="icon-btn" id="shortcuts-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="shortcuts.title" data-i18n-aria="shortcuts.aria">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5h0M6.5 6.5h0M9 6.5h0M11.5 6.5h0M5 9.5h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="focus-btn" title="Candles only (F)" aria-label="Hide every overlay and show candles only" aria-pressed="false" data-i18n-title="focus.title" data-i18n-aria="focus.aria">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <button class="menu-btn guide-btn" id="guide-btn" title="User guide (G)" aria-label="User guide" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="guide.title" data-i18n-aria="guide.aria">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.4c1.9-.6 4.1-.4 5.8.8v8.4c-1.7-1.2-3.9-1.4-5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M13.8 3.4c-1.9-.6-4.1-.4-5.8.8v8.4c1.7-1.2 3.9-1.4 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span data-i18n="guide.button">Guide</span>
+      </button>
+      <button class="menu-btn settings-btn" id="settings-btn" title="Every indicator input (S)" aria-label="Indicator settings" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="settings.title" data-i18n-aria="settings.aria">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span data-i18n="settings.button">Settings</span>
+      </button>
+
+      <!-- Per-visitor profile: pairs, settings and drawings are saved under
+           this name, so several people can share one browser. -->
+      <div class="profile-picker">
+        <button class="menu-btn profile-btn" id="profile-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu" title="Profile" aria-label="Switch profile" data-i18n-title="prof.title" data-i18n-aria="prof.aria">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.6 14c.6-2.9 2.8-4.4 5.4-4.4s4.8 1.5 5.4 4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="profile-name" id="profile-name">Guest</span>
+          <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="menu profile-menu" id="profile-menu" role="menu" aria-label="Profile" data-i18n-aria="prof.title" hidden></div>
+      </div>
+
+      <div class="lang-picker">
+        <button class="menu-btn lang-btn" id="lang-btn" title="Language" aria-label="Interface language" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-i18n-title="lang.title" data-i18n-aria="lang.aria">
+          <span class="lang-flag" id="lang-flag" aria-hidden="true"></span>
+          <span class="lang-code" id="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="menu lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Workspace ──────────────────────────────────────────── -->
+  <main class="workspace">
+
+    <section class="charts" aria-label="Charts">
+
+      <!-- Panel 1: price -->
+      <article class="pane pane-price" id="pane-price">
+        <header class="pane-head">
+          <div class="pane-title">
+            <span class="pane-index">1</span>
+            <span class="pane-label" id="price-title">BTC/USDT · 4h</span>
+            <span class="pane-sub" id="price-sub">OKX spot</span>
+          </div>
+          <div class="ohlc" id="ohlc">
+            <span data-k="O">O<i>—</i></span>
+            <span data-k="H">H<i>—</i></span>
+            <span data-k="L">L<i>—</i></span>
+            <span data-k="C">C<i>—</i></span>
+            <span data-k="V">Vol<i>—</i></span>
+          </div>
+          <div class="pane-meta">
+            <button class="ghost-btn" id="price-settings" aria-label="Edit price chart settings" title="Price chart settings — SuperTrend, VWAP, profile, trendbox">
+              <svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+            <!-- SuperTrend is an overlay on this pane, not a pane of its own.
+                 This chip names it and shows its live level and direction, so
+                 it is findable among the EMAs, VWAP and profile. -->
+            <span class="st-chip" id="st-chip" hidden title="SuperTrend stop — green while long, red while short"></span>
+            <span class="countdown" id="countdown" title="Time until candle close" data-i18n-title="pane.close.title">—</span>
+          </div>
+        </header>
+        <div class="chart-host" id="chart-price">
+          <div class="draw-layer" id="draw-layer" aria-hidden="true"><canvas id="draw-canvas"></canvas></div>
+        </div>
+        <div class="chart-msg" id="price-msg" hidden></div>
+
+        <!-- Drawing tools: the canvas above is the plot, these are the controls.
+             The buttons are static markup so they work before the bundle boots. -->
+        <div class="draw-tools" id="draw-tools" role="toolbar" aria-orientation="vertical" aria-label="Drawing tools">
+          <button class="draw-btn is-active" data-tool="cursor" title="Cursor — select and move (Alt+X)" aria-pressed="true" aria-label="Cursor tool" data-i18n-title="draw.cursor" data-i18n-aria="draw.cursorAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2l9 5.2-3.9.7-2 3.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="draw-btn" data-tool="trend" title="Trend line (Alt+T) — hold Shift to constrain it horizontal or vertical" aria-pressed="false" aria-label="Trend line tool" data-i18n-title="draw.trend" data-i18n-aria="draw.trendAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13L13.5 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="2.9" cy="12.6" r="1.7" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="13.1" cy="3.4" r="1.7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button class="draw-btn" data-tool="hline" title="Horizontal line (Alt+H)" aria-pressed="false" aria-label="Horizontal line tool" data-i18n-title="draw.hline" data-i18n-aria="draw.hlineAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button class="draw-btn" data-tool="vline" title="Vertical line (Alt+V)" aria-pressed="false" aria-label="Vertical line tool" data-i18n-title="draw.vline" data-i18n-aria="draw.vlineAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button class="draw-btn" data-tool="rect" title="Rectangle (Alt+R)" aria-pressed="false" aria-label="Rectangle tool" data-i18n-title="draw.rect" data-i18n-aria="draw.rectAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.6" width="11.6" height="8.8" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </button>
+          <button class="draw-btn" data-tool="measure" title="Measure (Alt+M)" aria-pressed="false" aria-label="Measure tool" data-i18n-title="draw.measure" data-i18n-aria="draw.measureAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2l3.3 3.3-8.3 8.3-3.3-3.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.6L7.5 6M4.4 6.2l1.5 1.5M8.4 7.4l1.5 1.5M6.8 9l1.5 1.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+          </button>
+          <div class="draw-sep"></div>
+          <button class="draw-btn" data-draw-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo drawing" data-i18n-title="draw.undo" data-i18n-aria="draw.undoAria" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4L2.5 7l3 3M2.8 7H9a4 4 0 010 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="draw-btn" data-draw-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo drawing" data-i18n-title="draw.redo" data-i18n-aria="draw.redoAria" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4l3 3-3 3M13.2 7H7a4 4 0 000 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="draw-btn" data-draw-action="hide" title="Hide drawings (H)" aria-label="Hide or show drawings" data-i18n-title="draw.hide" data-i18n-aria="draw.hideAria" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </button>
+          <button class="draw-btn" data-draw-action="clear" title="Remove all drawings on this symbol and timeframe" aria-label="Remove all drawings" data-i18n-title="draw.clear" data-i18n-aria="draw.clearAria">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.2 4.5V3h3.6v1.5M4.4 4.5l.6 9h6l.6-9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="draw-sep"></div>
+          <div class="draw-colors" id="draw-colors" role="group" aria-label="Drawing colour" data-i18n-aria="draw.colour.aria"></div>
+        </div>
+      </article>
+
+      <div class="split split-h" data-split="price|macd" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the price panel"></div>
+
+      <!-- Panel 2: MTF MACD + RSI -->
+      <article class="pane pane-macd" id="pane-macd">
+        <header class="pane-head pane-head--ind">
+          <div class="pane-title">
+            <span class="pane-index">2</span>
+            <span class="pane-label">MTF MACD + RSI <span class="src-tag" title="MTF MACD + RSI (Nikko) — computed in the browser">Nikko</span></span>
+            <span class="pane-params" id="macd-params">12 26 9 · RSI 14</span>
+          </div>
+          <div class="legend" id="macd-legend">
+            <span class="lg lg-hist"><span data-i18n="legend.hist">Hist</span> <i>—</i></span>
+            <span class="lg lg-macd"><span data-i18n="legend.macd">MACD</span> <i>—</i></span>
+            <span class="lg lg-signal"><span data-i18n="legend.signal">Signal</span> <i>—</i></span>
+          </div>
+          <div class="pane-meta">
+            <button class="ghost-btn fold-btn" data-fold="macd" aria-expanded="true" aria-controls="chart-macd" title="Fold panel (Alt+2)" aria-label="Fold the MTF MACD panel" data-i18n-aria="pane.foldAria">
+              <svg class="fold-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="ghost-btn" id="macd-settings" aria-label="Edit MACD settings" title="MACD settings (S)">
+              <svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="mtf-strip" id="mtf-strip" aria-label="Multi-timeframe matrix" data-i18n-aria="pane.mtf.aria"></div>
+        <div class="chart-host" id="chart-macd"></div>
+      </article>
+
+      <div class="split split-h" data-split="macd|regime" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the MTF MACD panel"></div>
+
+      <!-- Panel 3: Regime radar — ADX/DMI, Choppiness Index, Efficiency Ratio, TTM Squeeze -->
+      <article class="pane pane-regime" id="pane-regime">
+        <header class="pane-head pane-head--ind">
+          <div class="pane-title">
+            <span class="pane-index">3</span>
+            <span class="pane-label">Regime radar <span class="src-tag" title="ADX / DMI (Wilder), Choppiness Index, Kaufman Efficiency Ratio and TTM Squeeze (Bollinger inside Keltner), computed in the browser">Quant</span></span>
+            <span class="pane-params" id="regime-params">ADX 14 · CI 14 · BB 20/2 · KC 20/1.5</span>
+          </div>
+          <div class="legend" id="regime-legend">
+            <span class="lg lg-adx"><span data-i18n="legend.adx">ADX</span> <i>—</i></span>
+            <span class="lg lg-diplus"><span data-i18n="legend.diplus">+DI</span> <i>—</i></span>
+            <span class="lg lg-diminus"><span data-i18n="legend.diminus">−DI</span> <i>—</i></span>
+            <span class="lg lg-chop"><span data-i18n="legend.chop">Chop</span> <i>—</i></span>
+            <span class="lg lg-er"><span data-i18n="legend.er">ER</span> <i>—</i></span>
+            <span class="lg lg-sqz"><span data-i18n="legend.sqz">Squeeze</span> <i>—</i></span>
+          </div>
+          <div class="pane-meta">
+            <span class="div-badge" id="regime-badge" hidden></span>
+            <button class="ghost-btn fold-btn" data-fold="regime" aria-expanded="true" aria-controls="chart-regime" title="Fold panel (Alt+3)" aria-label="Fold the regime radar panel" data-i18n-aria="pane.foldAria">
+              <svg class="fold-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="ghost-btn" id="regime-settings" aria-label="Edit regime radar settings" title="Regime radar settings (S)">
+              <svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="chart-host" id="chart-regime"></div>
+      </article>
+
+      <div class="split split-h" data-split="regime|div" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the regime radar panel"></div>
+
+      <!-- Panel 4: RSI divergence (MTF MACD + RSI v1.1, RSI branch) -->
+      <article class="pane pane-div" id="pane-div">
+        <header class="pane-head pane-head--ind">
+          <div class="pane-title">
+            <span class="pane-index">4</span>
+            <span class="pane-label">RSI divergence <span class="src-tag" title="RSI branch of MTF MACD + RSI (Nikko) v1.1 — regression divergence, heatmap, stochastic RSI">Nikko v1.1</span></span>
+            <span class="pane-params" id="div-params">RSI 14 · SMA 14 · len 25</span>
+          </div>
+          <div class="legend" id="div-legend">
+            <span class="lg lg-rsi"><span data-i18n="legend.rsi">RSI</span> <i>—</i></span>
+            <span class="lg lg-srsi"><span data-i18n="legend.srsi">Stoch RSI</span> <i>—</i></span>
+          </div>
+          <div class="pane-meta">
+            <span class="div-badge" id="div-badge" hidden></span>
+            <button class="ghost-btn fold-btn" data-fold="div" aria-expanded="true" aria-controls="chart-div" title="Fold panel (Alt+4)" aria-label="Fold the RSI divergence panel" data-i18n-aria="pane.foldAria">
+              <svg class="fold-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="ghost-btn" id="div-settings" aria-label="Edit divergence settings" title="Divergence settings (S)">
+              <svg class="gear" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="chart-host" id="chart-div"></div>
+      </article>
+
+    </section>
+
+    <div class="split split-v" data-split="rail" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the watchlist"></div>
+
+    <!-- Watchlist rail -->
+    <aside class="rail" id="rail" aria-label="Watchlist">
+      <header class="rail-head">
+        <div class="rail-title-row">
+          <h2 class="rail-title"><span data-i18n="wl.title">Watchlist</span> <span class="rail-count" id="wl-count"></span></h2>
+          <div class="rail-actions">
+            <button class="icon-btn" id="wl-add-btn" title="Add symbol" aria-label="Add symbol" data-i18n-title="wl.add" data-i18n-aria="wl.add">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="wl-edit-btn" title="Edit list" aria-label="Edit watchlist" aria-pressed="false" data-i18n-title="wl.edit">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 2.3l2.5 2.5L5 13.5H2.5V11z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+            <button class="icon-btn" id="wl-refresh-btn" title="Refresh quotes" aria-label="Refresh quotes" data-i18n-title="wl.refresh" data-i18n-aria="wl.refresh">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 11-1.5-3.6M13 2.5V5h-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="wl-add" id="wl-add" hidden>
+          <input id="wl-search" type="text" placeholder="Add BTC/USDT, AAPL, XAU/USD…" autocomplete="off" spellcheck="false" aria-label="Search symbols to add" data-i18n-placeholder="wl.search.placeholder" data-i18n-aria="wl.search.aria" />
+          <div class="wl-suggest" id="wl-suggest" role="listbox" hidden></div>
+        </div>
+        <div class="wl-cols" aria-hidden="true">
+          <span data-i18n="wl.col.symbol">Symbol</span><span data-i18n="wl.col.last">Last</span><span title="Change over 24 hours" data-i18n-title="wl.col.changeTitle" data-i18n="wl.col.change">Chg%</span>
+        </div>
+      </header>
+
+      <div class="wl-scroll" id="wl-scroll"></div>
+
+      <footer class="rail-foot">
+        <div class="rail-note" id="rail-note">
+          <span data-i18n="wl.note1">Stocks, commodities and FX need a free</span> <button class="linklike" id="td-open" data-i18n="wl.key">Twelve Data key</button><span data-i18n="wl.note2">.</span>
+        </div>
+        <div class="rail-note" id="quote-note" hidden></div>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- ─── Status bar ─────────────────────────────────────────── -->
+  <footer class="statusbar">
+    <span class="status-item"><span class="dot" id="feed-dot"></span><span id="feed-text">connecting…</span></span>
+    <span class="status-item" id="status-live"></span>
+    <span class="status-item" id="status-venue">Binance · spot</span>
+    <span class="status-item" id="status-time">—</span>
+    <!-- The message sits before the spacer so a long error is never the item
+         that gets clipped at the right edge. -->
+    <span class="status-item" id="status-msg"></span>
+    <span class="status-spacer"></span>
+    <!-- Site-wide page-load counter. One increment per browser per day; the
+         number is cached so the chip still reads when the counter is offline.
+         It sits before the shortcut hints so that a narrow window clips the
+         hints, not the counter. -->
+    <span class="status-item visits" id="status-visits" hidden></span>
+    <span class="status-item hint"><kbd>/</kbd> <span data-i18n="status.search">search</span></span>
+    <span class="status-item hint"><kbd>1</kbd>–<kbd>7</kbd> <span data-i18n="status.timeframe">timeframe</span></span>
+    <span class="status-item hint"><kbd>?</kbd> <span data-i18n="status.shortcuts">shortcuts</span></span>
+  </footer>
+</div>
+
+<!-- A newer build has been published while this tab was open. This is a modal,
+     centred like every other dialog, and it waits: nothing reloads until the
+     visitor presses Continue. It cannot be dismissed with Escape, because the
+     only outcome is loading the new build - a notice that could be closed
+     without reloading would leave people on the old page for good. -->
+<div class="update-overlay" id="update-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="update-title" aria-describedby="update-note" hidden>
+  <div class="update-card">
+    <span class="update-dot" aria-hidden="true"></span>
+    <h2 class="update-title" id="update-title" data-i18n="build.update">A new version of MyTrading is available</h2>
+    <p class="update-note" id="update-note" data-i18n="build.note">Press Continue to reload into it. Your watchlist, settings and language stay as they are.</p>
+    <button type="button" class="btn btn-primary update-continue" id="update-continue" data-i18n="build.reload">Continue</button>
+  </div>
+</div>
+
+<!-- ─── Symbol picker ────────────────────────────────────────── -->
+<div class="overlay" id="symbol-dialog" hidden>
+  <div class="dialog dialog-symbol" role="dialog" aria-modal="true" aria-labelledby="symbol-dialog-title">
+    <div class="dialog-head">
+      <h2 id="symbol-dialog-title" data-i18n="sym.title">Symbol</h2>
+      <button class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria="dialog.close">✕</button>
+    </div>
+    <div class="dialog-search">
+      <input id="symbol-input" type="text" placeholder="Search markets — BTC, ETH, SOL…" autocomplete="off" spellcheck="false" aria-label="Search markets" data-i18n-placeholder="sym.placeholder" data-i18n-aria="sym.aria" />
+    </div>
+    <div class="symbol-results" id="symbol-results" role="listbox"></div>
+    <div class="dialog-foot" data-i18n="sym.foot">Enter to open · Esc to close</div>
+  </div>
+</div>
+
+<!-- ─── Indicator settings ──────────────────────────────────── -->
+<div class="overlay" id="settings-dialog" hidden>
+  <div class="dialog dialog-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title" data-i18n="set.title">Settings</h2>
+      <button type="button" class="settings-all" id="settings-all" hidden data-i18n="set.all">All settings</button>
+      <button class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria="dialog.close">✕</button>
+    </div>
+    <!-- Every fieldset names the panel it belongs to. The gear on a panel
+         header opens the dialog filtered to that scope; the toolbar button
+         opens all of them. `data-scope="data"` is global-only: chart history
+         and the quote key are not any one indicator's business. -->
+    <form id="settings-form" class="settings-form" data-scope="all">
+      <fieldset data-scope="price">
+        <legend data-i18n="set.st.legend">Supertrend — price pane</legend>
+        <label class="check"><input name="enableSupertrend" type="checkbox" checked /> <span data-i18n="set.st.draw">Draw supertrend</span></label>
+        <label><span data-i18n="set.st.atr">ATR period</span> <input name="stAtrPeriod" type="number" min="1" max="500" value="22" /></label>
+        <label><span data-i18n="set.st.mult">ATR multiplier</span> <input name="stMult" type="number" min="0.1" max="20" step="0.1" value="3" /></label>
+        <label class="check"><input name="stWicks" type="checkbox" checked /> <span data-i18n="set.st.wicks">Take wicks into account</span></label>
+        <label class="check"><input name="stLabels" type="checkbox" checked /> <span data-i18n="set.st.labels">Show Buy/Sell labels</span></label>
+        <label class="check"><input name="stHighlight" type="checkbox" checked /> <span data-i18n="set.st.fill">Highlight state (fill)</span></label>
+        <label class="check"><input name="stBlink" type="checkbox" checked /> <span data-i18n="set.st.blink">Blink Buy/Sell labels</span></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.vwap.legend">VWAP — price pane</legend>
+        <label class="check"><input type="radio" name="vwapMode" value="none" /> <span data-i18n="set.vwap.none">None</span></label>
+        <label class="check"><input type="radio" name="vwapMode" value="session" checked /> <span data-i18n="set.vwap.session">VWAP 1 · session</span></label>
+        <label class="check"><input type="radio" name="vwapMode" value="week" /> <span data-i18n="set.vwap.week">VWAP 2 · weekly</span></label>
+        <label><span data-i18n="set.vwap.bars">Bars drawn</span> <input name="vwapPeriod" type="number" min="10" max="1000" value="250" /></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.vp.legend">Volume profile — docked right</legend>
+        <label class="check"><input name="enableVolumeProfile" type="checkbox" checked /> <span data-i18n="set.vp.draw">Draw volume profile</span></label>
+        <label class="check"><input name="vpSplit" type="checkbox" checked /> <span data-i18n="set.vp.split">Split buy / sell colours</span></label>
+        <label class="check"><input name="vpPoc" type="checkbox" checked /> <span data-i18n="set.vp.poc">Point-of-control line</span></label>
+        <label><span data-i18n="set.vp.rows">Rows</span> <input name="vpRows" type="number" min="8" max="200" value="48" /></label>
+        <label><span data-i18n="set.vp.width">Width (px)</span> <input name="vpWidth" type="number" min="40" max="420" value="110" /></label>
+        <label><span data-i18n="set.vp.value">Value area %</span> <input name="vpValueArea" type="number" min="10" max="99" value="70" /></label>
+      </fieldset>
+      <fieldset data-scope="macd">
+        <legend data-i18n="set.macd.legend">MTF MACD</legend>
+        <label><span data-i18n="set.fast">Fast</span> <input name="macdFast" type="number" min="2" max="200" value="12" /></label>
+        <label><span data-i18n="set.slow">Slow</span> <input name="macdSlow" type="number" min="3" max="400" value="26" /></label>
+        <label><span data-i18n="set.signal">Signal</span> <input name="macdSignal" type="number" min="2" max="200" value="9" /></label>
+        <label><span data-i18n="set.lookback">Histogram lookback</span> <input name="maxGap" type="number" min="10" max="500" value="50" /></label>
+      </fieldset>
+      <fieldset data-scope="macd">
+        <legend data-i18n="set.macdTf.legend">MTF MACD — timeframes &amp; background</legend>
+        <label class="check"><input name="enable1h" type="checkbox" checked /> <span data-i18n="set.en1h">Enable 1H</span></label>
+        <label class="check"><input name="enable1d" type="checkbox" checked /> <span data-i18n="set.en1d">Enable 1D</span></label>
+        <label class="check"><input name="enable1w" type="checkbox" checked /> <span data-i18n="set.en1w">Enable 1W</span></label>
+        <label class="check"><input name="enable15m" type="checkbox" /> <span data-i18n="set.en15">Enable 15m background</span></label>
+        <label class="check"><input name="enableBackground" type="checkbox" checked /> <span data-i18n="set.bg">Enable background</span></label>
+        <label><span data-i18n="set.bgTrans">Background transparency</span> <input name="backgroundTransparency" type="number" min="0" max="100" value="75" /></label>
+      </fieldset>
+      <fieldset data-scope="macd">
+        <legend data-i18n="set.macdBox.legend">MTF MACD — boxes &amp; signals</legend>
+        <label class="check"><input name="drawBuyBox" type="checkbox" checked /> <span data-i18n="set.buyBox">Draw buy / trade boxes</span></label>
+        <label class="check"><input name="enableRangeOsc" type="checkbox" /> <span data-i18n="set.rangeOsc">Draw range oscillator</span></label>
+        <label><span data-i18n="set.offset">Buy/sell offset (ATR×)</span> <input name="buysellOffset" type="number" min="0" max="10" step="0.1" value="1.5" /></label>
+        <label><span data-i18n="set.rangeLen">Range length</span> <input name="rangeLength" type="number" min="2" max="500" value="50" /></label>
+        <label><span data-i18n="set.rangeMult">Range width (ATR×)</span> <input name="rangeMult" type="number" min="0.1" max="10" step="0.1" value="2" /></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.macdPrice.legend">MTF MACD — on the price chart</legend>
+        <label class="check"><input name="showThresholdShapes" type="checkbox" checked /> <span data-i18n="set.threshold">Threshold buy/sell shapes</span></label>
+        <label class="check"><input name="showMtfMarkers" type="checkbox" /> <span data-i18n="set.mtfMarkers">MTF Bull / Bear labels &amp; dots</span></label>
+      </fieldset>
+      <fieldset data-scope="macd">
+        <legend data-i18n="set.targets.legend">Entry / exit guessing</legend>
+        <label><span data-i18n="set.tp">Take profit %</span> <input name="tpPct" type="number" min="0.1" max="100" step="0.1" value="3" /></label>
+        <label><span data-i18n="set.sl">Stop loss %</span> <input name="slPct" type="number" min="0.1" max="100" step="0.1" value="1.5" /></label>
+        <label><span data-i18n="set.trail">Trailing ATR ×</span> <input name="trailAtrMult" type="number" min="0" max="20" step="0.1" value="2" /></label>
+        <label><span data-i18n="set.entryOffset">Entry offset (ATR×)</span> <input name="entryOffset" type="number" min="0" max="10" step="0.1" value="1.5" /></label>
+        <label><span data-i18n="set.exitEma">Exit EMA threshold</span> <input name="exitEmaThreshold" type="number" min="-50" max="50" step="0.1" value="0" /></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.trend.legend">Trendbox</legend>
+        <label class="check"><input name="enableTrendbox" type="checkbox" /> <span data-i18n="set.trendDraw">Draw trendbox</span></label>
+        <label class="check"><input name="trendChannelFill" type="checkbox" checked /> <span data-i18n="set.trendFill">Channel fill</span></label>
+        <label class="check"><input name="retestSignals" type="checkbox" checked /> <span data-i18n="set.retest">Retest signals</span></label>
+        <label class="check"><input name="trendFilter" type="checkbox" checked /> <span data-i18n="set.trendFilter">Filter retests by trend</span></label>
+        <label class="check"><input name="trendStepSignals" type="checkbox" /> <span data-i18n="set.stepSignals">Trend step signals</span></label>
+        <label><span data-i18n="set.transparency">Transparency</span> <input name="trendboxTransparency" type="number" min="0" max="100" value="50" /></label>
+        <label><span data-i18n="set.flip">Trigger threshold</span> <input name="flipMult" type="number" min="0.1" max="20" step="0.01" value="2.86" /></label>
+        <label><span data-i18n="set.maxStep">Max step size</span> <input name="maxStepAtr" type="number" min="-5" max="20" step="0.001" value="-0.034" /></label>
+        <label><span data-i18n="set.band">Band multiplier</span> <input name="bandMult" type="number" min="0.1" max="20" step="0.01" value="2.02" /></label>
+        <label><span data-i18n="set.hold">Trend hold (bars)</span> <input name="holdBars" type="number" min="0" max="500" value="0" /></label>
+      </fieldset>
+      <fieldset data-scope="div">
+        <legend data-i18n="set.div.legend">RSI divergence (v1.1)</legend>
+        <label><span data-i18n="set.rsiLen">RSI length</span> <input name="rsiLength" type="number" min="2" max="200" value="14" /></label>
+        <label><span data-i18n="set.smaLen">SMA length</span> <input name="rsiSmaLength" type="number" min="2" max="200" value="14" /></label>
+        <label><span data-i18n="set.divLen">Divergence len</span> <input name="divLen" type="number" min="5" max="500" value="25" /></label>
+        <label><span data-i18n="set.stochLen">Stochastic len</span> <input name="divStochLength" type="number" min="2" max="100" value="14" /></label>
+        <label><span data-i18n="set.k">Stoch %K</span> <input name="divSmoothK" type="number" min="1" max="50" value="3" /></label>
+        <label><span data-i18n="set.d">Stoch %D</span> <input name="divSmoothD" type="number" min="1" max="50" value="3" /></label>
+      </fieldset>
+      <fieldset data-scope="div">
+        <legend data-i18n="set.divDisplay.legend">RSI divergence display</legend>
+        <label class="check"><input name="showDivBoxes" type="checkbox" checked /> <span data-i18n="set.divBoxes">Divergence boxes</span></label>
+        <label class="check"><input name="showDivLabels" type="checkbox" checked /> <span data-i18n="set.divLabels">Bullish / Bearish labels</span></label>
+        <label class="check"><input name="showStochAreas" type="checkbox" checked /> <span data-i18n="set.stochAreas">Stochastic RSI fills</span></label>
+        <label class="check"><input name="showDivOverlays" type="checkbox" checked /> <span data-i18n="set.divOverlays">Price overlays (trendlines)</span></label>
+        <label class="check"><input name="showSrsig" type="checkbox" checked /> <span data-i18n="set.showSrsig">Display stochastic RSI</span></label>
+        <label class="check"><input name="enableRsiSma" type="checkbox" checked /> <span data-i18n="set.rsiSma">Enable SMA</span></label>
+        <label class="check"><input name="hideRsiHeatmap" type="checkbox" /> <span data-i18n="set.hideHeat">Hide heatmap</span></label>
+        <label class="check"><input name="showRsiDiv" type="checkbox" checked /> <span data-i18n="set.showRsiDiv">Show RSI divergence</span></label>
+      </fieldset>
+      <fieldset data-scope="regime">
+        <legend data-i18n="set.regime.legend">Regime radar — engine</legend>
+        <label><span data-i18n="set.regime.adxLen">ADX / DMI length</span> <input name="adxLen" type="number" min="2" max="100" value="14" /></label>
+        <label><span data-i18n="set.regime.chopLen">Choppiness length</span> <input name="chopLen" type="number" min="2" max="100" value="14" /></label>
+        <label><span data-i18n="set.regime.erLen">Efficiency length</span> <input name="erLen" type="number" min="2" max="200" value="14" /></label>
+        <label><span data-i18n="set.regime.adxThreshold">ADX trend threshold</span> <input name="adxThreshold" type="number" min="5" max="60" step="1" value="25" /></label>
+        <label><span data-i18n="set.regime.chopLevel">Choppiness ceiling</span> <input name="chopLevel" type="number" min="30" max="90" step="0.1" value="61.8" /></label>
+        <label><span data-i18n="set.regime.sqzBbLen">Squeeze BB length</span> <input name="sqzBbLen" type="number" min="5" max="100" value="20" /></label>
+        <label><span data-i18n="set.regime.sqzBbMult">Squeeze BB width (σ)</span> <input name="sqzBbMult" type="number" min="0.5" max="5" step="0.1" value="2" /></label>
+        <label><span data-i18n="set.regime.sqzKcLen">Squeeze KC length</span> <input name="sqzKcLen" type="number" min="5" max="100" value="20" /></label>
+        <label><span data-i18n="set.regime.sqzKcMult">Squeeze KC width (TR×)</span> <input name="sqzKcMult" type="number" min="0.5" max="5" step="0.1" value="1.5" /></label>
+      </fieldset>
+      <fieldset data-scope="regime">
+        <legend data-i18n="set.regime.display.legend">Regime radar — display</legend>
+        <label class="check"><input name="showRegimeWash" type="checkbox" checked /> <span data-i18n="set.regime.showWash">Regime background wash</span></label>
+        <label class="check"><input name="showAdx" type="checkbox" checked /> <span data-i18n="set.regime.showAdx">Draw ADX</span></label>
+        <label class="check"><input name="showDi" type="checkbox" checked /> <span data-i18n="set.regime.showDi">Draw +DI / −DI ribbon</span></label>
+        <label class="check"><input name="showChop" type="checkbox" checked /> <span data-i18n="set.regime.showChop">Draw choppiness index</span></label>
+        <label class="check"><input name="showEr" type="checkbox" checked /> <span data-i18n="set.regime.showEr">Draw efficiency ratio</span></label>
+        <label class="check"><input name="showSqueeze" type="checkbox" checked /> <span data-i18n="set.regime.showSqueeze">Draw squeeze dots</span></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.momDisplay.legend">Momentum overlays — price pane</legend>
+        <label class="check"><input name="hideMomBuySell" type="checkbox" /> <span data-i18n="set.hideMomBuySell">Hide buy/sell labels</span></label>
+        <label class="check"><input name="hideMomLabels" type="checkbox" /> <span data-i18n="set.hideMomLabels">Hide label text</span></label>
+        <label class="check"><input name="hideRangeBox" type="checkbox" /> <span data-i18n="set.hideRangeBox">Hide volume range box</span></label>
+        <label class="check"><input name="highlightBreak" type="checkbox" checked /> <span data-i18n="set.highlightBreak">Highlight box breaks</span></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.momEngine.legend">Momentum engine</legend>
+        <label><span data-i18n="set.vortex">Vortex</span> <input name="vortexLength" type="number" min="2" max="100" value="14" /></label>
+        <label><span data-i18n="set.stoch">Stochastic</span> <input name="stochLength" type="number" min="2" max="100" value="14" /></label>
+        <label><span data-i18n="set.kSmooth">%K smooth</span> <input name="smoothK" type="number" min="1" max="50" value="3" /></label>
+        <label><span data-i18n="set.dSmooth">%D smooth</span> <input name="smoothD" type="number" min="1" max="50" value="3" /></label>
+        <label><span data-i18n="set.rsiLen">RSI length</span> <input name="momRsiLength" type="number" min="2" max="200" value="12" /></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.hybrid.legend">Hybrid weights</legend>
+        <label><span data-i18n="set.macdFast">MACD fast</span> <input name="momMacdFast" type="number" min="2" max="100" value="4" /></label>
+        <label><span data-i18n="set.macdSlow">MACD slow</span> <input name="momMacdSlow" type="number" min="3" max="200" value="28" /></label>
+        <label><span data-i18n="set.macdSignal">MACD signal</span> <input name="momMacdSignal" type="number" min="2" max="100" value="12" /></label>
+      </fieldset>
+      <fieldset data-scope="price">
+        <legend data-i18n="set.rangeBox.legend">Range box &amp; signals</legend>
+        <label><span data-i18n="set.boxLen">Box length</span> <input name="boxLength" type="number" min="5" max="300" value="50" /></label>
+        <label><span data-i18n="set.boxMult">Box width (ATR×)</span> <input name="boxMult" type="number" min="0.2" max="10" step="0.1" value="2" /></label>
+        <label><span data-i18n="set.buyThreshold">Buy threshold</span> <input name="buyThreshold" type="number" min="-3" max="0" step="0.1" value="-1" /></label>
+        <label><span data-i18n="set.sellProfit">Sell target %</span> <input name="sellProfit" type="number" min="0.1" max="50" step="0.1" value="3" /></label>
+      </fieldset>
+      <fieldset data-scope="macd">
+        <legend data-i18n="set.mtf.legend">Multi-timeframe matrix</legend>
+        <label class="wide"><span data-i18n="set.mtfList">Timeframes</span>
+          <input name="mtfList" type="text" value="15m,1h,4h,1d,1w" />
+        </label>
+      </fieldset>
+      <fieldset data-scope="data">
+        <legend data-i18n="set.data.legend">Chart history</legend>
+        <label><span data-i18n="set.history">Bars loaded</span> <input name="historyBars" type="number" min="200" max="20000" step="100" value="3000" /></label>
+      </fieldset>
+      <fieldset data-scope="data">
+        <legend data-i18n="set.other.legend">Other markets</legend>
+        <label class="wide"><span data-i18n="set.tdKey">Twelve Data API key</span>
+          <input name="tdKey" type="password" placeholder="free key from twelvedata.com" autocomplete="off" />
+        </label>
+      </fieldset>
+      <div class="settings-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog data-i18n="set.cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-i18n="set.save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── User guide ──────────────────────────────────────────── -->
+<div class="overlay" id="guide-dialog" hidden>
+  <div class="dialog dialog-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title" data-i18n="guide.dialogTitle">User guide</h2>
+      <button class="icon-btn" data-close-dialog aria-label="Close the guide" data-i18n-aria="guide.close">✕</button>
+    </div>
+    <div class="guide">
+      <nav class="guide-toc" id="guide-toc" aria-label="Guide contents"></nav>
+      <div class="guide-body" id="guide-body">
+
+        <section id="g-start">
+          <h3>Getting started</h3>
+          <p>MyTrading is a private charting terminal: four stacked panels over one synchronised time axis and a watchlist of the markets you follow. The price panel carries the overlays — SuperTrend, a
+            VWAP, a volume profile and the MTF threshold dots — on top of the candles.</p>
+          <p>Open <code>MyTrading.html</code> directly — it is one self-contained file, no
+            server needed — or host the folder and open <code>index.html</code>. Crypto prices
+            stream from the exchange to your browser; nothing is cached or simulated. Stocks,
+            commodities and FX need a free Twelve Data key (see <em>Data and limits</em>).</p>
+          <p>Everything is reachable from the keyboard: <kbd>S</kbd> for settings, <kbd>G</kbd>
+            for this guide, <kbd>F</kbd> for candles only, <kbd>?</kbd> for the shortcut sheet.
+            Hover any control for its key. When a newer version is published, an open tab says so in a dialog in the middle of the window and waits: nothing reloads until you press Continue.</p>
+        </section>
+
+        <section id="g-topbar">
+          <h3>The top bar</h3>
+          <p>Left to right: the symbol button (opens the market picker, <kbd>/</kbd>), the
+            timeframe row (<kbd>1</kbd>–<kbd>7</kbd> for 1m through 1w), then the live price and
+            24-hour change. On the right: the interface-size control, the skin picker, the shared
+            Nikkoid app menu, the venue dropdown, the candle/line toggle, the shortcut sheet
+            (<kbd>?</kbd>), the <strong>candles-only</strong> button (<kbd>F</kbd>), this
+            <strong>Guide</strong> (<kbd>G</kbd>) and <strong>Settings</strong> (<kbd>S</kbd>).</p>
+        </section>
+
+        <section id="g-workspace">
+          <h3>The workspace</h3>
+          <figure>
+            <img src="assets/img/guide-overview.jpg" alt="The terminal: the price panel with SuperTrend, a VWAP and a volume profile, three indicator panels, and the watchlist on the right" />
+            <figcaption>The default layout. Price action on top, three indicator panels under it,
+              and the watchlist on the right.</figcaption>
+          </figure>
+          <p>Every divider between panels can be dragged. Panels 2 to 4 fold down to their title
+            bar with the chevron, a double-click on the header, or <kbd>Alt</kbd> <kbd>2</kbd> to
+            <kbd>4</kbd>. Sizes and folds are remembered between visits. The
+            <em>100%</em> control in the top bar scales every label and row height from 80% to
+            200%, which is useful on a large display.</p>
+        </section>
+
+        <section id="g-candles">
+          <h3>Reading a candle</h3>
+          <p>Every bar is one slice of time — one hour on the 1h chart, four on the 4h. The
+            thick part is the <strong>body</strong>: it runs from the price the period opened at
+            to the price it closed at. The thin lines above and below are the
+            <strong>wicks</strong> (or shadows): the highest and lowest price reached inside
+            that period.</p>
+          <p>A green (or hollow) body means the period closed <em>above</em> its open — buyers
+            won that slice. A red (or filled) body means it closed below — sellers won. A long
+            wick says price was pushed there and rejected; a small wick says the move held. A
+            bar with almost no body (a <strong>doji</strong>) says the two sides finished level,
+            which matters most after a long run.</p>
+          <p>The volume bars under the chart count how much was traded in each period. Price
+            moving on rising volume is a move with participation behind it; the same move on
+            falling volume is a drift, and drifts reverse more easily. Nothing in this terminal
+            predicts the future — every indicator here is a way of measuring what price and
+            volume have already done, so you can judge whether a move is being confirmed.</p>
+          <p><strong>Change timeframe with 1–7.</strong> The same market looks calm on the 1d
+            chart and violent on the 5m. Use a higher timeframe for direction and a lower one
+            for timing; the Multi-timeframe matrix in panel 2 does that comparison for you.</p>
+        </section>
+
+        <section id="g-trend">
+          <h3>Trend, structure and support</h3>
+          <p>A market is <strong>trending up</strong> when it prints higher highs and higher
+            lows, and <strong>down</strong> when it prints lower highs and lower lows. When
+            neither pattern holds, it is <strong>ranging</strong> — and most indicators read
+            badly in a range, which is the single most common reason a new trader loses money.</p>
+          <p><strong>Support</strong> is a price where buyers have repeatedly stepped in;
+            <strong>resistance</strong> is where sellers have. They are zones, not lines, and
+            they flip role once broken: old resistance often becomes new support. Draw them with
+            the horizontal-line tool and keep them — drawings are stored per symbol and
+            timeframe.</p>
+          <p>Trend indicators (SuperTrend, the EMAs, the MTF MACD histogram, the regime radar)
+            tell you which side is in control. Oscillators (RSI, stochastic RSI) tell you when a
+            move is stretched. The useful question is never "is this indicator bullish?" but "do
+            the trend measure and the stretch measure agree?" When they disagree, the market is
+            usually ranging — stand aside, or trade the range edges with tight risk.</p>
+        </section>
+
+        <section id="g-price">
+          <h3>The price panel and its overlays</h3>
+          <figure>
+            <img src="assets/img/guide-price.jpg" alt="Close-up of the price panel: the SuperTrend stop with Buy labels, the VWAP, the momentum EMAs, a divergence line and the volume profile on the right" />
+            <figcaption>The price panel. The numbered details are described in the sections below.</figcaption>
+          </figure>
+          <p>Seven things can be drawn over the candles, each with its own switch in Settings:</p>
+          <ul class="guide-list">
+            <li>The <strong>SuperTrend</strong> stop, green while long and red while short.</li>
+            <li>The <strong>VWAP</strong> line, teal or amber with its slope.</li>
+            <li>The <strong>volume profile</strong>, docked to the right edge.</li>
+            <li>The <strong>MTF threshold dots</strong>, on two rails at the top edge.</li>
+            <li>The <strong>EMAs</strong> (20/50/100/200) and the
+              <strong>range box</strong>.</li>
+            <li>The <strong>divergence projections</strong> — a solid line per signal, at the
+              regression prices.</li>
+            <li>Your own <strong>drawings</strong>.</li>
+          </ul>
+          <p>Nothing here is rebuilt from the server: every overlay is computed in the browser
+            from the same candles the chart draws, and re-computed a few times a second while a
+            candle is still forming.</p>
+        </section>
+
+        <section id="g-supertrend">
+          <h3>SuperTrend</h3>
+          <p>The stop trails price: it ratchets toward the market and never gives ground inside a
+            trend, so it sits below a rising market and above a falling one, stepping like a
+            staircase. It is written in JavaScript, and it is on by default at ATR period
+            22 × multiplier 3.</p>
+          <p>The tint behind the candles is the trend state: green from the stop down to the lows
+            while long, red from the stop up to the highs while short. It is drawn that way so the
+            whole move — not just a line — is coloured by the side the stop says you are on.</p>
+          <p>Each flip drops a dot and a <strong>Buy</strong> or <strong>Sell</strong> label on
+            the stop. The arrow and its text pulse together on a slow tick, so a fresh flip
+            catches your eye; the pulse stops when you turn the blink switch off, and it is off
+            automatically if your system asks for reduced motion.</p>
+          <p>The <strong>ST</strong> chip at the right of the panel header is the SuperTrend's own
+            readout — the live stop level and an arrow for the side it is on (green up, red down),
+            with the ATR period and multiplier on hover. If the chip is missing, the overlay is
+            switched off.</p>
+          <p>Settings: draw on or off, ATR period, ATR multiplier, take wicks into account, show
+            Buy/Sell labels, highlight the state fill, and blink the labels.</p>
+        </section>
+
+        <section id="g-ema">
+          <h3>The EMAs on the price chart</h3>
+          <p>Four exponential moving averages are drawn over the candles — 20 (red), 50
+            (orange), 100 (cyan) and 200 (blue). An EMA is a running average that weights recent
+            prices more heavily, so it turns faster than a simple average and lags price by a
+            predictable amount.</p>
+          <p>Read them as a <strong>trend stack</strong>. When price is above all four and the
+            averages are fanned in order (20 above 50 above 100 above 200), the trend is healthy.
+            When they are bunched together, the market is undecided. When price sits between them
+            and they cross repeatedly, you are in a range and trend signals will whipsaw.</p>
+          <p>The 200 EMA is the one most traders watch; a decisive close through it, on volume,
+            often marks a change of regime. The EMAs also act as dynamic support: in an uptrend,
+            pullbacks frequently stop at the 20 or 50 and resume. That is where a trend-following
+            entry with a stop below the average has its best ratio of risk to reward.</p>
+        </section>
+
+        <section id="g-vwap">
+          <h3>VWAP</h3>
+          <p>The volume-weighted average price. It is a running average
+            of each bar's typical price weighted by volume, so it marks the price the market has
+            actually traded at, not just where it closed. The line is drawn for the last 250 bars,
+            teal while its five-bar slope is up and amber while it is down.</p>
+          <p><em>VWAP</em> in Settings is a three-way choice: <strong>None</strong>,
+            <strong>VWAP 1</strong> — reset at each UTC day, the session anchor — or
+            <strong>VWAP 2</strong>, reset each Monday, which gives a slower read across the week.
+            The same group sets how many bars are drawn.</p>
+        </section>
+
+        <section id="g-profile">
+          <h3>Volume profile</h3>
+          <p>The profile answers “where has business actually been done?”. Each horizontal row is
+            a slice of price; its bar grows leftward from the right edge, so the longest bars are
+            the prices the market has accepted most. It is rebuilt from the bars on screen as you
+            pan and zoom, so it always describes the visible window.</p>
+          <p>Rows split into <span class="g-up">buy</span> volume (bars that closed up) and
+            <span class="g-down">sell</span> volume, keeping the green/red language of the
+            candles. The value area — 70% of the volume, expanded outward from the point of
+            control — is drawn brighter than the tail. The point of control itself, the busiest
+            price, gets a bright cap and a dashed line across the chart.</p>
+          <p>Settings: draw on or off, rows, width in pixels, value-area percentage, the buy/sell
+            split, and the point-of-control line.</p>
+        </section>
+
+        <section id="g-rails">
+          <h3>Threshold dots and divergence lines</h3>
+          <p>MTF MACD puts a buy mark on every bar whose bullish percentage is past
+            its high threshold, and a sell mark below the low one. A run of them would form a
+            solid block across the candles, so in this terminal they are small dots on two rails
+            along the <strong>top edge</strong> of the price panel: buys on the upper rail, sells
+            on the lower one, each in the bar's own mixed colour. Keeping both at the top leaves
+            the candles and the volume bars underneath untouched — read them as a timeline of
+            pressure, not as price levels.</p>
+          <p>Panel 4's divergences are drawn three ways: a trendline on the RSI, a matching
+            <strong>solid</strong> line on the price panel between the two regression prices, and
+            a Bullish / Bearish box with the percentage move. The price line is deliberately the
+            mirror colour of the RSI one — green on the RSI with red on the price, and the
+            reverse.</p>
+          <p>Both the dots and the MTF Bull / MTF Bear labels are one switch: <em>MTF Bull / Bear labels and dots</em> in Settings, under <em>MTF MACD — on the price chart</em>. It is <strong>off by default</strong>, because the labels sit over the candles and EMAs and the same crossings already show as the histogram in panel 2.</p>
+        </section>
+
+        <section id="g-panels">
+          <h3>Indicator panels 2 to 4</h3>
+          <p><strong>Panel 2 — MTF MACD + RSI.</strong> The histogram takes its colour from the
+            per-timeframe intensities (1H blue, 1D green, 1W red) mixed into one tint; MACD and
+            signal are normalised to ±100, the yellow / grey line is the EMA of the histogram. The
+            strip above the panel is the multi-timeframe matrix.</p>
+          <p><strong>Panel 3 — Regime radar.</strong> Trend strength (ADX with +DI and −DI), the
+            Choppiness Index, the Kaufman Efficiency Ratio and a TTM Squeeze detector share one
+            0–100 axis. A coloured wash behind the lines names every bar's regime, and violet
+            dots mark a squeeze until it fires.</p>
+          <p><strong>Panel 4 — RSI divergence.</strong> RSI with zone colouring and its SMA, the
+            20/30/50/70/80 bands, stochastic RSI, and the regression divergences described
+            above.</p>
+          <p>Each panel header folds with its chevron, and carries a gear that opens the same
+            Settings dialog.</p>
+        </section>
+
+        <section id="g-mtfmacd">
+          <h3>MTF MACD + RSI, in detail</h3>
+          <p>Panel 2 is the MTF MACD + RSI panel. MACD is the difference between a fast
+            and a slow EMA of the close (12 and 26 by default), and the <strong>signal</strong>
+            line is an EMA of that difference (9). The <strong>histogram</strong> is MACD minus
+            signal: it grows while a move accelerates and shrinks as it fades, which is why a
+            shrinking histogram is read as a warning before price turns.</p>
+          <p>The twist is that the histogram is not one colour. It mixes the sign
+            and strength of three higher timeframes — 1H, 1D and 1W — into one tint: blue for a
+            bullish 1H, green for 1D, red for 1W. A single bar therefore tells you whether the
+            higher timeframes agree with the move you are looking at. The MACD and signal lines
+            are normalised to ±100 so they stay readable across symbols with very different
+            prices. The yellow line above zero and grey below is the EMA of the histogram: when
+            it is rising, the trend is still building; when it rolls over, momentum is fading.</p>
+          <p>The <strong>multi-timeframe strip</strong> above the panel is the same information
+            as a table: one cell per timeframe, an arrow for the histogram's sign and the RSI
+            value beside it. Use it to answer "are the timeframes lined up?" in one glance.</p>
+          <p>The <strong>threshold dots</strong> on the top rails of the price chart come from
+            the same calculation: the bullish percentage counts how many of the enabled higher
+            timeframes have a positive histogram, and when it crosses above the high threshold a
+            buy dot is printed, when it drops below the low threshold a sell dot is printed. The
+            dots are a timeline of agreement, not an entry price — wait for price to confirm.</p>
+          <p>Settings let you change the MACD lengths, which timeframes feed the colour, the
+            background wash (the 15m histogram, off by default), the buy/trade boxes, and the
+            range oscillator — a 100 × (close − volume-weighted average) / (ATR × multiplier)
+            measure that shows how far price has stretched from its volume-weighted mean.</p>
+        </section>
+
+        <section id="g-regime"><h3>Regime radar — how to use it</h3>
+          <p>The regime radar answers the question every other indicator depends on: is the market
+            trending, chopping, or compressed and about to move? The background wash and the badge
+            in the panel header name the current <strong>regime</strong>; the lines explain it.</p>
+          <p><strong>ADX</strong> (14) is trend strength whatever the direction — above 25 is a
+            real trend. <strong>+DI</strong> and <strong>−DI</strong> show which side is winning,
+            and the ribbon between them fills green while buyers lead and red while sellers do. The
+            <strong>Choppiness Index</strong> (14) measures how much of the recent range went
+            somewhere: above 61.8 the market is chopping, below 38.2 it is trending. The
+            <strong>Efficiency Ratio</strong> (14) divides the net price change by the total
+            distance travelled — 100 is a straight line, 0 is pure noise. The <strong>TTM
+            Squeeze</strong> compares Bollinger Bands (20, 2σ) with Keltner Channels (20, 1.5 ×
+            ATR): while the bands sit inside the channels a violet dot prints on the top rail, and
+            the green or red dot when they release marks the breakout side.</p>
+          <p>Read it in this order every time you open a chart:</p>
+          <ul class="guide-list">
+            <li><strong>Start with the badge.</strong> <em>Trend ↑</em> or <em>Trend ↓</em> means
+              ADX is above 25 and one side's DI leads; <em>Chop</em> means no trend; <em>Squeeze</em>
+              means the bands are coiled inside the Keltner channels.</li>
+            <li><strong>In a trend</strong>, trade with it, not against it. Buy pullbacks to the
+              20 EMA or the SuperTrend stop and stay with the move while the wash keeps its colour;
+              a falling ADX warns that the move is losing strength, so tighten the stop rather
+              than add.</li>
+            <li><strong>In chop</strong>, skip trend-following signals. Wait for ADX to cross back
+              above 25 or the Choppiness Index to fall below 38.2; if you trade at all, trade the
+              range edges at the volume profile's value-area boundaries.</li>
+            <li><strong>In a squeeze</strong>, do not chase — volatility is compressed and a move
+              is coming. Wait for a green or red release dot with a close beyond the range, then
+              act in the dot's direction.</li>
+            <li><strong>Conflicts are information.</strong> If ADX rises while choppiness stays
+              above 61.8, or +DI and −DI keep crossing, the trend is still forming — wait for
+              confirmation instead of predicting it.</li>
+          </ul>
+          <p>The header badge names the live state; the gear in the panel header opens the radar's
+            own Settings, where every length and threshold can be changed and each layer (ADX, DI
+            ribbon, choppiness, efficiency, squeeze dots and the wash) can be shown or hidden on
+            its own.</p></section>
+
+        <section id="g-rsi">
+          <h3>RSI, stochastic RSI and divergence</h3>
+          <p>The Relative Strength Index compares the average gain with the average loss over
+            its period (14 by default) and plots the result from 0 to 100. Above 70 is called
+            overbought, below 30 oversold — but in a strong trend the RSI can sit in either zone
+            for a long time. Treat the zones as "the move is stretched", not "it will reverse".</p>
+          <p>Panel 4 draws RSI with its zones coloured, a simple moving average of the RSI (the
+            yellow line), and the 20/30/50/70/80 bands. The 50 line is the balance point: RSI
+            holding above it in an uptrend and below it in a downtrend is the normal behaviour.
+            A failure to reach the far zone on a new price high is the classic warning.</p>
+          <p>The <strong>stochastic RSI</strong> (%K and %D) applies the stochastic formula to
+            the RSI itself, which makes it much faster and more twitchy — useful for timing, poor
+            for direction. Panel 4 shows it on the same 0–100 axis, with the areas filled so you
+            can see the sign at a glance.</p>
+          <p><strong>Divergence</strong> is the heart of the RSI panel. A bullish divergence is
+            price making a lower low while RSI makes a higher low: the selling is losing force
+            even though price is still falling. A bearish divergence is the mirror. It
+            fits a regression line to both price and RSI across the last 25 bars and confirms
+            the signal with a price move beyond the average bar range and a five-point RSI move,
+            so small noise is filtered out. Signals are drawn three ways: the RSI line, the solid
+            projection on the price chart, and the Bullish/Bearish box with the percentage move.</p>
+          <p>Divergence is a <em>context</em> signal. It tells you a move is tiring; it does not
+            tell you the turn has happened. Wait for a structure break — a higher high after a
+            bullish divergence, or a close back above the SuperTrend — before acting on it.</p>
+        </section>
+
+        <section id="g-focus">
+          <h3>Focus mode — candles only</h3>
+          <p>The crossed-eye button in the top bar, or <kbd>F</kbd>, strips the price panel back to
+            candles: no SuperTrend, VWAP, volume profile, EMAs, range box, threshold dots,
+            buy/sell or divergence labels, and no drawings. The four indicator panels, the
+            watchlist, the time axis and the crosshair stay exactly as they were.</p>
+          <p>This is a view state, not a settings edit — nothing is deleted and your switches are
+            untouched. Press <kbd>F</kbd> again and everything returns as it was, including
+            drawings you had hidden with <kbd>H</kbd>. The mode is remembered across reloads, so a
+            reloaded page comes back as you left it; the status bar says “focus — candles only”
+            while it is on.</p>
+        </section>
+
+        <section id="g-draw">
+          <h3>Drawing tools</h3>
+          <p>The rail on the left of the price panel holds the cursor, trend line, horizontal line,
+            vertical line, rectangle and measure tools. Drawings are anchored to a bar time and a
+            price, so they stay put through panning, zooming and live ticks, and each symbol and
+            timeframe keeps its own set.</p>
+          <p>With the cursor tool, click a drawing to select it, drag its body to move it, drag an
+            endpoint to reshape it. Hold <kbd>Shift</kbd> to constrain a line or rectangle to one
+            axis. The swatches recolour the selection and set the colour for the next drawing;
+            undo and redo cover every edit. Measure drags from A to B and reports the change, the
+            percentage, the bar count and the elapsed time. <kbd>H</kbd> hides every drawing
+            without deleting them.</p>
+        </section>
+
+        <section id="g-watchlist">
+          <h3>Watchlist</h3>
+          <p><strong>+</strong> adds a symbol — a pair (<code>SOL/USDT</code>), a ticker
+            (<code>TSLA</code>), a commodity (<code>GOLD</code>) or an FX pair
+            (<code>EUR/USD</code>). <strong>✎</strong> toggles edit mode, where rows drag to
+            reorder and <strong>✕</strong> removes them; the star pins an item to the top of its
+            group. Click a row to load it into every panel. The list is stored in the browser.</p>
+        </section>
+
+        <section id="g-look">
+          <h3>Settings, skins and size</h3>
+          <figure>
+            <img src="assets/img/guide-settings.jpg" alt="The Settings dialog with the Supertrend, VWAP and volume-profile groups at the top" />
+            <figcaption>Settings groups every indicator input.</figcaption>
+          </figure>
+          <p><kbd>S</kbd> opens Settings. The groups run: SuperTrend, VWAP, volume profile, MTF
+            MACD lengths, timeframes and background, boxes and threshold shapes, entry/exit
+            targets, the trendbox, the RSI divergence display and lengths, the regime
+            radar engine and display, the momentum overlays and their engine, the range box, the
+            multi-timeframe list and the Twelve Data key. Defaults are the recommended ones.</p>
+          <p>The skin picker offers twenty-three: the two Nikkoid finishes; thirteen from
+            Nikkomander — Black Skin, Phosphor, High Visibility, Harbor, Classic Blue, Solarized
+            Dark, Aquamarine, Mars Explorer, Purple Rain, Moon, 8-Bit Game, Cold Iceland and
+            Tropical; plus Mac, Unix, Windows, USA, Nord, Matrix, Dracula and Amber. The sun/moon button flips between the
+            two Nikkoid skins. The charts recolour with the rest of the interface — including the
+            SuperTrend, the VWAP and the profile, which are repainted from the skin's own values.</p>
+          <p>The flag at the far right of the top bar is the <strong>language</strong> picker:
+            eleven languages, with this guide translated into each of them. The choice is
+            remembered, and Arabic flips the whole interface to right-to-left.</p>
+        </section>
+        <section id="g-profiles">
+<h3>Profiles on this browser</h3>
+          <p>The chip left of the language picker is the <strong>profile</strong>. Open it to
+            start a new one, rename the current one or delete it; switching reloads the page,
+            because each profile brings its own everything. The watchlist, the settings, the
+            drawings, the language, the last known quotes and the Twelve Data key all belong to
+            one profile, so a second person at the same computer starts from the defaults instead
+            of inheriting someone else's chart. A profile is a name and a separate space in this
+            browser's own storage; nothing is uploaded anywhere. The browser's first profile
+            adopts whatever was saved before profiles existed; later ones start clean.</p>
+          <p>The <strong>Visits</strong> chip in the status bar counts the days this browser has
+            opened the terminal, and shows the total across every visitor when the counter can be
+            reached. It is the one thing a profile does not keep apart.</p>
+        </section>
+
+        <section id="g-phone">
+          <h3>On a smaller screen</h3>
+          <figure class="g-narrow">
+            <img src="assets/img/guide-mobile.jpg" alt="The same terminal on a phone: the price panel on top and the indicator panels stacked and folded" />
+            <figcaption>Below 900px the panels stack, the dividers give way, and the tab bar
+              collapses into rows.</figcaption>
+          </figure>
+          <p>The layout is the same below 900px, stacked vertically. Panels fold the same way, the indicator list turns into a row of tabs, and the drawing rail and watchlist
+            stay reachable. Pane headers drop their legend and countdown as they get narrower
+            rather than clipping them. Rotate to landscape for a wider chart.</p>
+        </section>
+        <section id="g-desktop">
+<h3>In a desktop window</h3>
+          <p>The same page ships as a desktop application for Windows, macOS and Linux: an
+            Electron window around this exact terminal, on these exact data feeds, with nothing
+            re-implemented. It serves the page from its own <code>mytrading://</code> address
+            rather than <code>file://</code>, because Chromium treats a local file as an unnamed
+            origin where storage and the address bar behave unreliably.</p>
+          <p>From a copy of the source, <code>npm install</code> then <code>npm run app</code>
+            opens it in a window, and <code>npm run dist:win</code>, <code>dist:mac</code> or
+            <code>dist:linux</code> builds the installers into <code>dist-desktop</code>; each
+            platform's installer has to be built on that platform. The window remembers its size,
+            a second launch brings the first window forward, and per-user data lives in the usual
+            place for the system. The installers are unsigned: Windows shows one SmartScreen
+            prompt, macOS needs a right-click then <strong>Open</strong> the first time, and the
+            Linux AppImage needs <code>chmod +x</code>.</p>
+        </section>
+
+        <section id="g-risk">
+          <h3>Putting signals together, and managing risk</h3>
+          <p>No single indicator is a strategy. A workable routine with this terminal looks like
+            this:</p>
+          <ul class="guide-list">
+            <li><strong>Direction first.</strong> Look at the 1d or 4h chart: where is price
+              relative to the 200 EMA, and is SuperTrend green or red? That is your bias.</li>
+            <li><strong>Context second.</strong> Is the market trending or ranging? Bunched EMAs
+              and a flat MTF histogram mean range — then only trade the edges of the volume
+              profile, not the middle.</li>
+            <li><strong>Timing third.</strong> On your entry timeframe, wait for the regime radar
+              to confirm a trend (green wash, ADX above 25), ideally with the threshold dots and
+              a divergence pointing the same way.</li>
+            <li><strong>Level.</strong> Use the volume profile's point of control and value-area
+              edges, and the SuperTrend stop, as the places to enter and to place the stop.</li>
+            <li><strong>Exit before you enter.</strong> Decide the invalidation level (below the
+              recent swing, or the SuperTrend line) and the target (the next value-area edge or
+              the recent high) first. If the distance to the stop is wider than the distance to
+              the target, the trade is not worth taking.</li>
+          </ul>
+          <p><strong>Position size</strong> follows from that: risk a fixed small percentage of
+            the account per trade, and divide it by the distance to the stop. That way a losing
+            streak is survivable and a single good trade does not decide the year.</p>
+          <p><strong>How indicators fail.</strong> Trend indicators whipsaw in ranges; oscillators
+            stay overbought in strong trends; divergence can persist for weeks; the volume profile
+            describes the visible window, so panning changes it. Every signal in this terminal is
+            a measurement, not a promise. The discipline is to take only the setups where several
+            independent measurements agree, and to cut the ones that do not.</p>
+          <p><strong>Practice safely.</strong> Paper-trade the routine first: pick a symbol, write
+            down the bias, the level and the exit before you enter, and review the chart
+            afterwards. Journaling a few dozen trades teaches more than any indicator setting.</p>
+        </section>
+
+        <section id="g-glossary">
+          <h3>Glossary</h3>
+          <p><strong>ADX</strong> — average directional index: trend strength from 0 to 100.
+            <strong>ATR</strong> — Average True Range: the average size of a bar's full range,
+            used to make stops and bands adapt to volatility. <strong>Body</strong> — the open-to-
+            close part of a candle. <strong>Divergence</strong> — price and an oscillator moving
+            in opposite directions. <strong>EMA</strong> — exponential moving average.
+            <strong>Histogram</strong> — the bars in a MACD panel: MACD minus its signal line.
+            <strong>Momentum</strong> — the speed of a move, not its direction.
+            <strong>POC</strong> — point of control: the price with the most traded volume in the
+            profile. <strong>Range</strong> — a market moving sideways between support and
+            resistance. <strong>RSI</strong> — relative strength index, 0–100.
+            <strong>Squeeze</strong> — Bollinger Bands inside Keltner Channels: compressed
+            volatility before a breakout. <strong>Stochastic</strong> — an oscillator placing the
+            close within the recent range.
+            <strong>Support / resistance</strong> — prices where buying or selling has repeatedly
+            appeared. <strong>Value area</strong> — the price band holding the bulk (70% by
+            default) of the profile's volume. <strong>VWAP</strong> — volume-weighted average
+            price. <strong>Wick</strong> — the high or low beyond a candle's body. <strong>Choppiness Index</strong> — a 0–100 measure of whether the market is trending or range-bound. <strong>Efficiency ratio</strong> — net move divided by total distance travelled.</p>
+        </section>
+
+        <section id="g-data">
+          <h3>Data and limits</h3>
+          <p>Crypto is live and tick-by-tick from Binance by default, with OKX and Bybit a
+            dropdown away; the status bar shows the tick rate and the measured lag. Stocks,
+            commodities and FX come from Twelve Data's free tier, which is delayed by 1–15 minutes
+            and capped at 800 requests a day, so they refresh slowly by design.</p>
+          <p>Spot crypto only, charting only — no order placement, and nothing here is financial
+            advice.</p>
+        </section>
+
+        <section id="g-keys">
+          <h3>Keyboard shortcuts</h3>
+          <div class="guide-keys" id="guide-keys"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Keyboard shortcuts ─────────────────────────────────── -->
+<div class="overlay" id="shortcuts-dialog" hidden>
+  <div class="dialog dialog-shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="dialog-head">
+      <h2 id="shortcuts-title" data-i18n="short.title">Keyboard shortcuts</h2>
+      <button class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria="dialog.close">✕</button>
+    </div>
+    <div class="shortcuts-grid" id="shortcuts-grid"></div>
+    <div class="dialog-foot" data-i18n="short.foot">Esc closes · ? reopens</div>
+  </div>
+</div>
+
+<!-- Profile name / new profile / delete profile -->
+<div class="overlay" id="profile-dialog" hidden>
+  <div class="dialog dialog-profile" role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title">
+    <div class="dialog-head">
+      <h2 id="profile-dialog-title" data-i18n="prof.new">New profile</h2>
+      <button class="icon-btn" data-close-profile aria-label="Close" data-i18n-aria="dialog.close">✕</button>
+    </div>
+    <form id="profile-form" class="profile-form">
+      <label class="profile-field" id="profile-name-row">
+        <span data-i18n="prof.name">Profile name</span>
+        <input id="profile-name-input" type="text" maxlength="32" autocomplete="off" spellcheck="false" />
+      </label>
+      <p class="profile-note" id="profile-note" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="profile-cancel" data-i18n="prof.cancel">Cancel</button>
+        <button type="submit" class="btn" id="profile-save" data-i18n="prof.save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

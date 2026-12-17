@@ -1,0 +1,635 @@
+/* ============================================================================
+   Skins — the Nikkoid palette, shared with the desktop apps.
+
+   Colours are lifted verbatim from NikPak's skin table (src/skins_data.rs) so
+   the terminal matches the apps a reader already owns: "Nikkoid Blue" is the
+   default, "Nikkoid Bright" the daylight finish, plus a few of the built-ins.
+   Each skin is one block of custom properties; the stylesheet below only ever
+   reads those properties, so switching skin is a single attribute change.
+   ============================================================================ */
+
+/* ─── Nikkoid Blue (default, dark) ───────────────────────────────────────── */
+:root,
+[data-skin="nikkoid"] {
+  --bg: #04091C;
+  --bg-deep: #020610;
+  --elev: #08142F;
+  --elev-2: #0C1C42;
+  --line: rgba(95, 196, 255, 0.22);
+  --line-soft: rgba(95, 196, 255, 0.11);
+  --text: #EAF4FF;
+  --text-dim: #8FA9CC;
+  --muted: #6A87B2;
+  --accent: #1E9BFF;
+  --accent-soft: rgba(30, 155, 255, 0.18);
+  --accent-fg: #FFFFFF;
+  /* The face of an "on" button. White on #1E9BFF is 2.9:1, below AA, so the
+     pressed face is a darker blue while --accent keeps its glow and chart use. */
+  --accent-fill: #0B72CC;
+  --link: #7FB3FF;
+  --faint: #617091;
+  --scrim: rgba(2, 6, 16, 0.72);
+  --glow: rgba(30, 155, 255, 0.55);
+  --glow-soft: rgba(95, 196, 255, 0.22);
+  --up: #3DDC97;
+  --down: #FF6B7A;
+  --warn: #FFD166;
+  --header: rgba(4, 9, 28, 0.9);
+  --app-bg: radial-gradient(1200px 600px at 50% -10%, rgba(95, 196, 255, 0.16), transparent 60%),
+            linear-gradient(180deg, #102658 0%, #04091C 100%);
+  --sunken: rgba(0, 0, 0, 0.35);
+  --wall: rgba(0, 0, 0, 0.55);
+  --face: #0B1B3D;
+  --theme: dark;
+}
+
+/* ─── Nikkoid Bright (light) ─────────────────────────────────────────────── */
+[data-skin="nikkoid-light"] {
+  --bg: #EEF5FF;
+  --bg-deep: #E3EEFC;
+  --elev: #FFFFFF;
+  --elev-2: #F2F7FF;
+  --line: rgba(30, 120, 220, 0.22);
+  --line-soft: rgba(30, 120, 220, 0.12);
+  --text: #081733;
+  --text-dim: #3F5A80;
+  /* The old #6C82A3 was 3.6:1 and failed AA for this skin's 10.5px captions.
+     #47628A is 5.7:1 on the page and 5.3:1 on the deepest surface. */
+  --muted: #47628A;
+  --accent: #1E9BFF;
+  --accent-soft: rgba(30, 155, 255, 0.14);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #0B72CC;
+  --link: #0B5FCB;
+  --faint: #6F87A6;
+  --scrim: rgba(227, 238, 252, 0.72);
+  --glow: rgba(30, 155, 255, 0.35);
+  --glow-soft: rgba(30, 155, 255, 0.16);
+  --up: #12A870;
+  --down: #E0344B;
+  --warn: #C2410C;
+  --header: rgba(225, 238, 255, 0.92);
+  --app-bg: radial-gradient(1200px 600px at 50% -10%, rgba(95, 196, 255, 0.35), transparent 60%),
+            linear-gradient(180deg, #DCEBFF 0%, #F6FAFF 100%);
+  --sunken: rgba(8, 23, 51, 0.06);
+  --wall: rgba(8, 23, 51, 0.18);
+  --face: #FFFFFF;
+  --theme: light;
+}
+
+/* ─── Mac (light) ──────────────────────────────────────────────────────────
+   Apple's neutral greys and system blue. Light like Nikkoid Bright, but
+   cooler and flatter: no gradient wash, because Aqua never had one. */
+[data-skin="mac"] {
+  --bg: #F2F2F7; --bg-deep: #E6E6EC; --elev: #FFFFFF; --elev-2: #F7F7FA;
+  --line: rgba(0, 0, 0, 0.12); --line-soft: rgba(0, 0, 0, 0.06);
+  --text: #1C1C1E; --text-dim: #48484A; --muted: #5B5B62;
+  --accent: #007AFF; --accent-soft: rgba(0, 122, 255, 0.12); --accent-fg: #FFFFFF;
+  --accent-fill: #0062CC; --link: #0058B8; --faint: #7A7A82;
+  --scrim: rgba(230, 230, 236, 0.74);
+  --glow: rgba(0, 122, 255, 0.32); --glow-soft: rgba(0, 122, 255, 0.16);
+  --up: #1DA34A; --down: #D70015; --warn: #A34F00;
+  --header: rgba(242, 242, 247, 0.92);
+  --app-bg: linear-gradient(180deg, #E9E9EF 0%, #F2F2F7 100%);
+  --sunken: rgba(0, 0, 0, 0.05); --wall: rgba(0, 0, 0, 0.16); --face: #FFFFFF;
+  --theme: light;
+}
+
+/* ─── Unix (dark) ──────────────────────────────────────────────────────────
+   A text terminal on grey-black, with the copper of a VT220 warning label.
+   Deliberately not Phosphor's green: that is the game-terminal look, this is
+   the machine-console one. */
+[data-skin="unix"] {
+  --bg: #0F0F10; --bg-deep: #070708; --elev: #19191B; --elev-2: #222225;
+  --line: rgba(255, 255, 255, 0.16); --line-soft: rgba(255, 255, 255, 0.08);
+  --text: #EDEDEF; --text-dim: #BCBCC2; --muted: #9C9CA4;
+  --accent: #FF8C1A; --accent-soft: rgba(255, 140, 26, 0.16); --accent-fg: #FFFFFF;
+  --accent-fill: #A34F00; --link: #FFB46B; --faint: #7C7C84;
+  --scrim: rgba(7, 7, 8, 0.76);
+  --glow: rgba(255, 140, 26, 0.5); --glow-soft: rgba(255, 140, 26, 0.2);
+  --up: #4ADE80; --down: #F05252; --warn: #FFD166;
+  --header: rgba(15, 15, 16, 0.92);
+  --app-bg: linear-gradient(180deg, #1A1A1C 0%, #0F0F10 100%);
+  --sunken: rgba(0, 0, 0, 0.45); --wall: rgba(0, 0, 0, 0.6); --face: #1E1E21;
+  --theme: dark;
+}
+
+/* ─── Windows (dark) ───────────────────────────────────────────────────────
+   The Windows 11 dark theme: #202020 surfaces and the Fluent system blue.
+   Square and cool where Mac is soft and light. The accent is pale enough for
+   black ink on it to be the readable choice. */
+[data-skin="windows"] {
+  --bg: #202020; --bg-deep: #181818; --elev: #2C2C2C; --elev-2: #383838;
+  --line: rgba(255, 255, 255, 0.14); --line-soft: rgba(255, 255, 255, 0.07);
+  --text: #FFFFFF; --text-dim: #C8C8C8; --muted: #A6A6A6;
+  --accent: #4CC2FF; --accent-soft: rgba(76, 194, 255, 0.16); --accent-fg: #000000;
+  --accent-fill: #4CC2FF; --link: #6CCBFF; --faint: #8A8A8A;
+  --scrim: rgba(24, 24, 24, 0.78);
+  --glow: rgba(76, 194, 255, 0.45); --glow-soft: rgba(76, 194, 255, 0.18);
+  --up: #6CCB5F; --down: #FF6B6B; --warn: #FCE100;
+  --header: rgba(32, 32, 32, 0.92);
+  --app-bg: linear-gradient(180deg, #2A2A2A 0%, #202020 100%);
+  --sunken: rgba(0, 0, 0, 0.4); --wall: rgba(0, 0, 0, 0.55); --face: #2C2C2C;
+  --theme: dark;
+}
+
+/* ─── USA ──────────────────────────────────────────────────────────────────
+   Old Glory: the navy of the canton, the red of the stripes, white between
+   them. The candles stay green/red so the chart still reads at a glance. */
+[data-skin="usa"] {
+  --bg: #0B1B3A; --bg-deep: #071228; --elev: #12234A; --elev-2: #1A2F5E;
+  --line: rgba(255, 255, 255, 0.2); --line-soft: rgba(255, 255, 255, 0.1);
+  --text: #FFFFFF; --text-dim: #C9D6EC; --muted: #A2B3D2;
+  --accent: #B22234; --accent-soft: rgba(178, 34, 52, 0.26); --accent-fg: #FFFFFF;
+  --accent-fill: #8C1A29; --link: #9CC4FF; --faint: #8B9AB8;
+  --scrim: rgba(7, 18, 40, 0.76);
+  --glow: rgba(178, 34, 52, 0.5); --glow-soft: rgba(255, 255, 255, 0.16);
+  --up: #2FBF71; --down: #FF5A6A; --warn: #FFD166;
+  --header: rgba(11, 27, 58, 0.92);
+  /* **No red in the wash.** A red radial at 35% over navy composites to
+     magenta - the first attempt looked purple, not American. The red lives in
+     the accent, the glow and the buttons; the page itself stays navy with a
+     slight white sheen at the top. */
+  --app-bg: radial-gradient(900px 460px at 80% -18%, rgba(255, 255, 255, 0.07), transparent 60%),
+            linear-gradient(180deg, #142B57 0%, #0B1B3A 100%);
+  --sunken: rgba(0, 0, 0, 0.4); --wall: rgba(0, 0, 0, 0.55); --face: #16294F;
+  --theme: dark;
+}
+
+/* ─── The other built-ins, same table ────────────────────────────────────── */
+[data-skin="nord"] {
+  --bg: #272c36; --bg-deep: #22262f; --elev: #2e3440; --elev-2: #323a47;
+  --line: #3b4252; --line-soft: rgba(59, 66, 82, 0.6);
+  --text: #d8dee9; --text-dim: #c0cad8; --muted: #9aa7bc;
+  --accent: #88c0d0; --accent-soft: rgba(136, 192, 208, 0.18); --accent-fg: #1d2430;
+  --accent-fill: #88c0d0; --link: #88c0d0; --faint: #66718a; --scrim: rgba(34, 38, 47, 0.75);
+  --glow: rgba(136, 192, 208, 0.5); --glow-soft: rgba(136, 192, 208, 0.2);
+  --up: #a3be8c; --down: #bf616a; --warn: #ebcb8b;
+  --header: rgba(43, 48, 59, 0.92);
+  --app-bg: linear-gradient(180deg, #2b313c 0%, #272c36 100%);
+  --sunken: rgba(0, 0, 0, 0.28); --wall: rgba(0, 0, 0, 0.45); --face: #343b49;
+  --theme: dark;
+}
+
+[data-skin="matrix"] {
+  --bg: #000000; --bg-deep: #000000; --elev: #000A02; --elev-2: #001404;
+  --line: rgba(0, 255, 65, 0.28); --line-soft: rgba(0, 255, 65, 0.13);
+  --text: #39FF6A; --text-dim: #2FD65C; --muted: #1F9E44;
+  --accent: #00FF41; --accent-soft: rgba(0, 255, 65, 0.16); --accent-fg: #001A06;
+  --accent-fill: #00FF41; --link: #39FF6A; --faint: #16702F; --scrim: rgba(0, 0, 0, 0.8);
+  --glow: rgba(0, 255, 65, 0.6); --glow-soft: rgba(0, 255, 65, 0.22);
+  --up: #00FF41; --down: #FF4D4D; --warn: #E8FF6B;
+  --header: rgba(0, 20, 4, 0.9);
+  --app-bg: linear-gradient(180deg, #001404 0%, #000000 100%);
+  --sunken: rgba(0, 255, 65, 0.06); --wall: rgba(0, 0, 0, 0.7); --face: #001404;
+  --theme: dark;
+}
+
+[data-skin="dracula"] {
+  --bg: #1e1f29; --bg-deep: #191a22; --elev: #282a36; --elev-2: #343746;
+  --line: rgba(189, 147, 249, 0.25); --line-soft: rgba(189, 147, 249, 0.12);
+  --text: #f8f8f2; --text-dim: #c3c5d8; --muted: #a5a7c2;
+  --accent: #bd93f9; --accent-soft: rgba(189, 147, 249, 0.18); --accent-fg: #1a1526;
+  --accent-fill: #bd93f9; --link: #bd93f9; --faint: #6f7190; --scrim: rgba(25, 26, 34, 0.8);
+  --glow: rgba(189, 147, 249, 0.55); --glow-soft: rgba(189, 147, 249, 0.22);
+  --up: #50fa7b; --down: #ff5555; --warn: #f1fa8c;
+  --header: rgba(25, 26, 34, 0.92);
+  --app-bg: linear-gradient(180deg, #2a2c38 0%, #1e1f29 100%);
+  --sunken: rgba(0, 0, 0, 0.3); --wall: rgba(0, 0, 0, 0.5); --face: #343746;
+  --theme: dark;
+}
+
+[data-skin="amber"] {
+  --bg: #120d06; --bg-deep: #0c0904; --elev: #1c1509; --elev-2: #2a1e0d;
+  --line: rgba(255, 176, 64, 0.25); --line-soft: rgba(255, 176, 64, 0.12);
+  --text: #ffe9c7; --text-dim: #c49a63; --muted: #a98452;
+  --accent: #ffb040; --accent-soft: rgba(255, 176, 64, 0.16); --accent-fg: #1a1005;
+  --accent-fill: #ffb040; --link: #ffb040; --faint: #8f6f45; --scrim: rgba(12, 9, 4, 0.8);
+  --glow: rgba(255, 176, 64, 0.55); --glow-soft: rgba(255, 176, 64, 0.22);
+  --up: #7fd47f; --down: #ff6b5b; --warn: #ffd166;
+  --header: rgba(12, 9, 4, 0.92);
+  --app-bg: linear-gradient(180deg, #241809 0%, #120d06 100%);
+  --sunken: rgba(0, 0, 0, 0.3); --wall: rgba(0, 0, 0, 0.55); --face: #2a1e0d;
+  --theme: dark;
+}
+
+/* ─── From Nikkomander (2026-11-28) ───────────────────────────────────────
+   The file manager's own gallery, sampled from each skin's preview and
+   contrast-checked: every --muted clears 4.5:1 on both --bg and --bg-deep, so
+   the 10.5px captions stay legible on Black Skin and on the bright Iceland
+   exactly as they do on Nikkoid Blue. Retro skins (Phosphor, Classic Blue,
+   8-Bit) take the monospace stack at the end of this file.
+   ------------------------------------------------------------------------- */
+
+[data-skin="tcblack"] {
+  --bg: #181818;
+  --bg-deep: #101010;
+  --elev: #222222;
+  --elev-2: #2C2C2C;
+  --line: rgba(150,150,150,0.22);
+  --line-soft: rgba(150,150,150,0.11);
+  --text: #F2F2F2;
+  --text-dim: #C9C9C9;
+  --muted: #9A9A9A;
+  --accent: #8AB4F8;
+  --accent-soft: rgba(138,180,248,0.18);
+  --accent-fg: #0B1220;
+  --accent-fill: #5080C5;
+  --link: #9CC0FF;
+  --faint: #7A7A7A;
+  --scrim: rgba(8,8,8,0.78);
+  --glow: rgba(138,180,248,0.5);
+  --glow-soft: rgba(138,180,248,0.18);
+  --up: #4ADE80;
+  --down: #FF6B7A;
+  --warn: #FFD166;
+  --header: rgba(16,16,16,0.92);
+  --app-bg: linear-gradient(180deg, #202020 0%, #181818 100%);
+  --sunken: rgba(0,0,0,0.35);
+  --wall: rgba(0,0,0,0.55);
+  --face: #2C2C2C;
+  --theme: dark;
+}
+
+[data-skin="terminal"] {
+  --bg: #020A02;
+  --bg-deep: #000600;
+  --elev: #061406;
+  --elev-2: #0A1E0C;
+  --line: rgba(70,200,110,0.26);
+  --line-soft: rgba(70,200,110,0.13);
+  --text: #C6FFC9;
+  --text-dim: #8BE39A;
+  --muted: #5FA86C;
+  --accent: #33FF66;
+  --accent-soft: rgba(51,255,102,0.16);
+  --accent-fg: #001A06;
+  --accent-fill: #1E9E43;
+  --link: #66FF88;
+  --faint: #3F7A4B;
+  --scrim: rgba(0,6,0,0.82);
+  --glow: rgba(51,255,102,0.6);
+  --glow-soft: rgba(51,255,102,0.22);
+  --up: #33FF66;
+  --down: #FF5A5A;
+  --warn: #E8FF6B;
+  --header: rgba(0,10,0,0.92);
+  --app-bg: linear-gradient(180deg, #051405 0%, #020A02 100%);
+  --sunken: rgba(0,0,0,0.45);
+  --wall: rgba(0,0,0,0.7);
+  --face: #0A1E0C;
+  --theme: dark;
+}
+
+[data-skin="highvis"] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --elev: #141414;
+  --elev-2: #1F1F1F;
+  --line: rgba(255,231,0,0.30);
+  --line-soft: rgba(255,231,0,0.14);
+  --text: #FFFFFF;
+  --text-dim: #EDEDED;
+  --muted: #BFBFBF;
+  --accent: #FFE700;
+  --accent-soft: rgba(255,231,0,0.18);
+  --accent-fg: #000000;
+  --accent-fill: #C9B500;
+  --link: #FFE700;
+  --faint: #8F8F8F;
+  --scrim: rgba(0,0,0,0.85);
+  --glow: rgba(255,231,0,0.55);
+  --glow-soft: rgba(255,231,0,0.2);
+  --up: #00E676;
+  --down: #FF5252;
+  --warn: #FFE700;
+  --header: rgba(0,0,0,0.94);
+  --app-bg: linear-gradient(180deg, #0A0A0A 0%, #000000 100%);
+  --sunken: rgba(0,0,0,0.5);
+  --wall: rgba(0,0,0,0.75);
+  --face: #1F1F1F;
+  --theme: dark;
+}
+
+[data-skin="harbor"] {
+  --bg: #0B1E28;
+  --bg-deep: #071620;
+  --elev: #102A36;
+  --elev-2: #143544;
+  --line: rgba(80,180,200,0.24);
+  --line-soft: rgba(80,180,200,0.12);
+  --text: #DDF2F7;
+  --text-dim: #A6CDD8;
+  --muted: #7AA6B4;
+  --accent: #35B8D6;
+  --accent-soft: rgba(53,184,214,0.18);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #19798F;
+  --link: #5FD0E8;
+  --faint: #5E8A99;
+  --scrim: rgba(4,14,20,0.8);
+  --glow: rgba(53,184,214,0.5);
+  --glow-soft: rgba(53,184,214,0.2);
+  --up: #4FD1A5;
+  --down: #FF7A85;
+  --warn: #FFD166;
+  --header: rgba(7,22,32,0.92);
+  --app-bg: linear-gradient(180deg, #12303E 0%, #0B1E28 100%);
+  --sunken: rgba(0,0,0,0.3);
+  --wall: rgba(0,0,0,0.5);
+  --face: #143544;
+  --theme: dark;
+}
+
+[data-skin="classic"] {
+  --bg: #0000A8;
+  --bg-deep: #00007C;
+  --elev: #0000BE;
+  --elev-2: #0000D2;
+  --line: rgba(160,240,255,0.35);
+  --line-soft: rgba(160,240,255,0.18);
+  --text: #FFFFFF;
+  --text-dim: #C8F4FF;
+  --muted: #9BD8EE;
+  --accent: #22D3EE;
+  --accent-soft: rgba(34,211,238,0.22);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #0E7E93;
+  --link: #7FF3FF;
+  --faint: #6FB6D6;
+  --scrim: rgba(0,0,60,0.8);
+  --glow: rgba(34,211,238,0.55);
+  --glow-soft: rgba(34,211,238,0.22);
+  --up: #7CFFB2;
+  --down: #FF9B9B;
+  --warn: #FFE700;
+  --header: rgba(0,0,124,0.94);
+  --app-bg: linear-gradient(180deg, #0000BE 0%, #0000A8 100%);
+  --sunken: rgba(0,0,40,0.35);
+  --wall: rgba(0,0,40,0.55);
+  --face: #0000C8;
+  --theme: dark;
+}
+
+[data-skin="solarized"] {
+  --bg: #002B36;
+  --bg-deep: #00212B;
+  --elev: #073642;
+  --elev-2: #0B4250;
+  --line: rgba(147,161,161,0.28);
+  --line-soft: rgba(147,161,161,0.14);
+  --text: #EEE8D5;
+  --text-dim: #C6D0C6;
+  --muted: #93A1A1;
+  --accent: #268BD2;
+  --accent-soft: rgba(38,139,210,0.2);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #1C6BA2;
+  --link: #4FA8E8;
+  --faint: #7C8C8C;
+  --scrim: rgba(0,26,32,0.8);
+  --glow: rgba(38,139,210,0.5);
+  --glow-soft: rgba(38,139,210,0.2);
+  --up: #9BD41E;
+  --down: #FF6B6B;
+  --warn: #E0B341;
+  --header: rgba(0,33,43,0.93);
+  --app-bg: linear-gradient(180deg, #04303C 0%, #002B36 100%);
+  --sunken: rgba(0,0,0,0.3);
+  --wall: rgba(0,0,0,0.5);
+  --face: #0B4250;
+  --theme: dark;
+}
+
+[data-skin="aquamarine"] {
+  --bg: #001E24;
+  --bg-deep: #00161A;
+  --elev: #002A32;
+  --elev-2: #00353E;
+  --line: rgba(64,200,200,0.24);
+  --line-soft: rgba(64,200,200,0.12);
+  --text: #DFFBF8;
+  --text-dim: #A6E8E2;
+  --muted: #75C2BC;
+  --accent: #2FD4C8;
+  --accent-soft: rgba(47,212,200,0.18);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #107B73;
+  --link: #5FE4DA;
+  --faint: #5C9E99;
+  --scrim: rgba(0,20,24,0.8);
+  --glow: rgba(47,212,200,0.5);
+  --glow-soft: rgba(47,212,200,0.2);
+  --up: #3DE0A8;
+  --down: #FF6B7A;
+  --warn: #FFD166;
+  --header: rgba(0,22,26,0.93);
+  --app-bg: linear-gradient(180deg, #00323A 0%, #001E24 100%);
+  --sunken: rgba(0,0,0,0.32);
+  --wall: rgba(0,0,0,0.52);
+  --face: #00353E;
+  --theme: dark;
+}
+
+[data-skin="mars"] {
+  --bg: #170B04;
+  --bg-deep: #0F0703;
+  --elev: #24120A;
+  --elev-2: #2E180D;
+  --line: rgba(255,140,80,0.24);
+  --line-soft: rgba(255,140,80,0.12);
+  --text: #FFE8D8;
+  --text-dim: #E0BCA2;
+  --muted: #C09A7C;
+  --accent: #FF7A3D;
+  --accent-soft: rgba(255,122,61,0.18);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #B4441A;
+  --link: #FFA070;
+  --faint: #8E6B52;
+  --scrim: rgba(12,6,2,0.82);
+  --glow: rgba(255,122,61,0.5);
+  --glow-soft: rgba(255,122,61,0.2);
+  --up: #7CD992;
+  --down: #FF6B5B;
+  --warn: #FFC861;
+  --header: rgba(15,7,3,0.93);
+  --app-bg: linear-gradient(180deg, #2B1608 0%, #170B04 100%);
+  --sunken: rgba(0,0,0,0.32);
+  --wall: rgba(0,0,0,0.55);
+  --face: #2E180D;
+  --theme: dark;
+}
+
+[data-skin="tropical"] {
+  --bg: #F2FBF7;
+  --bg-deep: #E4F5ED;
+  --elev: #FFFFFF;
+  --elev-2: #EAF8F1;
+  --line: rgba(16,120,100,0.22);
+  --line-soft: rgba(16,120,100,0.11);
+  --text: #05261F;
+  --text-dim: #2F5C50;
+  --muted: #3F6E62;
+  --accent: #0E9F86;
+  --accent-soft: rgba(14,159,134,0.14);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #0B7C69;
+  --link: #0B7C69;
+  --faint: #6E9187;
+  --scrim: rgba(8,40,32,0.55);
+  --glow: rgba(14,159,134,0.4);
+  --glow-soft: rgba(14,159,134,0.16);
+  --up: #0E9E5A;
+  --down: #D9344F;
+  --warn: #B45309;
+  --header: rgba(242,251,247,0.92);
+  --app-bg: linear-gradient(180deg, #F7FEFB 0%, #E7F7F0 100%);
+  --sunken: rgba(14,90,70,0.08);
+  --wall: rgba(8,50,40,0.30);
+  --face: #EAF8F1;
+  --theme: light;
+}
+
+[data-skin="purplerain"] {
+  --bg: #0B0220;
+  --bg-deep: #070116;
+  --elev: #150830;
+  --elev-2: #1D0F3E;
+  --line: rgba(178,108,255,0.26);
+  --line-soft: rgba(178,108,255,0.13);
+  --text: #F0E6FF;
+  --text-dim: #CDB4EE;
+  --muted: #A98ADB;
+  --accent: #B26CFF;
+  --accent-soft: rgba(178,108,255,0.18);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #7C3AED;
+  --link: #C99AFF;
+  --faint: #7E63AB;
+  --scrim: rgba(5,1,14,0.84);
+  --glow: rgba(178,108,255,0.55);
+  --glow-soft: rgba(178,108,255,0.22);
+  --up: #4ADE80;
+  --down: #FF6B8A;
+  --warn: #FFD166;
+  --header: rgba(7,1,22,0.93);
+  --app-bg: linear-gradient(180deg, #1A0A3C 0%, #0B0220 100%);
+  --sunken: rgba(0,0,0,0.34);
+  --wall: rgba(0,0,0,0.55);
+  --face: #1D0F3E;
+  --theme: dark;
+}
+
+[data-skin="iceland"] {
+  --bg: #F3F9FC;
+  --bg-deep: #E6F1F7;
+  --elev: #FFFFFF;
+  --elev-2: #EDF5FA;
+  --line: rgba(30,110,150,0.22);
+  --line-soft: rgba(30,110,150,0.11);
+  --text: #062433;
+  --text-dim: #34586B;
+  --muted: #486B7D;
+  --accent: #1E7FB8;
+  --accent-soft: rgba(30,127,184,0.14);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #16648F;
+  --link: #16648F;
+  --faint: #7593A3;
+  --scrim: rgba(10,40,60,0.5);
+  --glow: rgba(30,127,184,0.4);
+  --glow-soft: rgba(30,127,184,0.16);
+  --up: #0F9E6E;
+  --down: #D64550;
+  --warn: #A1620A;
+  --header: rgba(243,249,252,0.92);
+  --app-bg: linear-gradient(180deg, #FAFDFF 0%, #E8F2F8 100%);
+  --sunken: rgba(10,60,90,0.07);
+  --wall: rgba(10,45,65,0.28);
+  --face: #EDF5FA;
+  --theme: light;
+}
+
+[data-skin="moon"] {
+  --bg: #000A16;
+  --bg-deep: #00060F;
+  --elev: #071426;
+  --elev-2: #0A1B33;
+  --line: rgba(140,170,220,0.22);
+  --line-soft: rgba(140,170,220,0.11);
+  --text: #E8EEFB;
+  --text-dim: #BCCAE4;
+  --muted: #93A8C9;
+  --accent: #8FB4F5;
+  --accent-soft: rgba(143,180,245,0.18);
+  --accent-fg: #04101F;
+  --accent-fill: #527EC3;
+  --link: #A9C6FF;
+  --faint: #6F84A6;
+  --scrim: rgba(0,5,12,0.84);
+  --glow: rgba(143,180,245,0.5);
+  --glow-soft: rgba(143,180,245,0.2);
+  --up: #63E6A8;
+  --down: #FF7B8A;
+  --warn: #FFD98A;
+  --header: rgba(0,6,15,0.93);
+  --app-bg: linear-gradient(180deg, #061A33 0%, #000A16 100%);
+  --sunken: rgba(0,0,0,0.34);
+  --wall: rgba(0,0,0,0.55);
+  --face: #0A1B33;
+  --theme: dark;
+}
+
+[data-skin="8bit"] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --elev: #0B0B18;
+  --elev-2: #141428;
+  --line: rgba(120,130,255,0.32);
+  --line-soft: rgba(120,130,255,0.15);
+  --text: #FFFFFF;
+  --text-dim: #CFD3F2;
+  --muted: #A3A9DC;
+  --accent: #3D7BFF;
+  --accent-soft: rgba(61,123,255,0.20);
+  --accent-fg: #FFFFFF;
+  --accent-fill: #2455C9;
+  --link: #6FA2FF;
+  --faint: #7C82B8;
+  --scrim: rgba(0,0,0,0.85);
+  --glow: rgba(61,123,255,0.6);
+  --glow-soft: rgba(61,123,255,0.24);
+  --up: #4ADE80;
+  --down: #FF4D6D;
+  --warn: #FDE047;
+  --header: rgba(0,0,0,0.94);
+  --app-bg: linear-gradient(180deg, #0A0A20 0%, #000000 100%);
+  --sunken: rgba(0,0,0,0.5);
+  --wall: rgba(0,0,0,0.72);
+  --face: #141428;
+  --theme: dark;
+}
+
+
+/* ─── Retro skins: Nikkomander pairs these with a terminal font ─────────────
+   The single-file build cannot carry a webfont, so the system monospace stack
+   stands in. `html[data-skin]` outweighs app.css's `:root`, which loads after
+   this file and would otherwise win the --font-ui tie. */
+html[data-skin="terminal"],
+html[data-skin="classic"],
+html[data-skin="8bit"] {
+  --font-ui: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+/* Chrome that must stay dark-on-light when the bright skin is on. */
+[data-skin="nikkoid-light"] .chart-host,
+[data-skin="nikkoid-light"] .wl-scroll { background: var(--bg); }
+
+/* Skins are the only place these two globals differ. */
+html { background: var(--bg-deep); }
+body {
+  background: var(--app-bg);
+  background-attachment: fixed;
+  color: var(--text);
+}
